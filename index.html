@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSport-SMK • ePJOK Terintegrasi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #0284c7;
+      --border: #dbe3ee;
+      --danger: #dc2626;
+      --success: #15803d;
+      --warning: #b45309;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .hidden { display: none !important; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: .15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-2); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .badge-success { background: #dcfce7; color: var(--success); }
+    .badge-warning { background: #fef3c7; color: var(--warning); }
+    .badge-danger { background: #fee2e2; color: var(--danger); }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(2, 6, 23, .3);
+    }
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .role-btn {
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    /* App Shell */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 265px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 6px 8px 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+    .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,.12); color: #fff; }
+    .main { flex: 1; padding: 22px 26px; max-width: 1240px; margin: 0 auto; width: 100%; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    /* Toast & Loading */
+    .toast-container { position: fixed; right: 18px; bottom: 18px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 12px 16px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.2);
+    }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+    .toast.info { background: var(--accent); }
+    .loading-overlay {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, .45);
+      display: grid; place-items: center; z-index: 9990;
+    }
+    .loading-box {
+      background: #fff; padding: 18px 24px; border-radius: 14px;
+      display: flex; align-items: center; gap: 12px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <!-- Toast & Loading -->
+  <div id="toastContainer" class="toast-container"></div>
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="polite">
+    <div class="loading-box">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <span id="loadingText">Memproses data...</span>
+    </div>
+  </div>
+
+  <!-- LOGIN GATE -->
+  <section id="loginGate" class="login-wrap">
+    <div class="login-card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        <div class="avatar"><i class="fa-solid fa-person-running"></i></div>
+        <div>
+          <h2 style="margin:0;font-size:20px;">EduSport-SMK</h2>
+          <small style="color:var(--muted);">Login Mandiri ePJOK (Tanpa Akun Google)</small>
+        </div>
+      </div>
+
+      <div class="role-switch">
+        <button type="button" id="roleBtnMurid" class="role-btn active" onclick="selectRole('MURID')">MURID</button>
+        <button type="button" id="roleBtnGuru" class="role-btn" onclick="selectRole('GURU')">GURU</button>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+        <div class="field">
+          <label for="loginUsername">Username (NISN / NIP)</label>
+          <input id="loginUsername" name="username" type="text" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Kata Sandi</label>
+          <input id="loginPassword" name="password" type="password" required autocomplete="current-password" />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+          <i class="fa-solid fa-right-to-bracket"></i> Masuk
+        </button>
+      </form>
+      <p id="loginErrorMsg" style="color:var(--danger);font-size:13px;margin-top:10px;" class="hidden"></p>
+      <button type="button" class="btn" style="width:100%;justify-content:center;margin-top:10px;" onclick="showForgotHelp()">
+        Bantuan Akun
+      </button>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div id="sidebarInitials" class="avatar">US</div>
+        <div style="min-width:0;">
+          <div id="sidebarName" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Pengguna</div>
+          <div id="sidebarMeta" style="font-size:11px;color:#94a3b8;">-</div>
+        </div>
+      </div>
+      <span id="roleBadge" class="badge" style="align-self:flex-start;margin:4px 6px;">MURID</span>
+
+      <button class="nav-btn active" data-view="beranda" onclick="navigateTo('beranda')"><i class="fa-solid fa-house"></i> Beranda</button>
+      <button class="nav-btn" data-view="materi" onclick="navigateTo('materi')"><i class="fa-solid fa-book-open"></i> Materi (8 Lingkup)</button>
+      <button class="nav-btn" data-view="lkpd" onclick="navigateTo('lkpd')"><i class="fa-solid fa-file-pen"></i> LKPD & Versi</button>
+      <button class="nav-btn" data-view="asesmen" onclick="navigateTo('asesmen')"><i class="fa-solid fa-clipboard-check"></i> Asesmen</button>
+      <button class="nav-btn" data-view="riwayat" onclick="navigateTo('riwayat')"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Nilai</button>
+      <button class="nav-btn" data-view="kebugaran" onclick="navigateTo('kebugaran')"><i class="fa-solid fa-heart-pulse"></i> Pantauan Kebugaran</button>
+      <button class="nav-btn" data-view="praktik" onclick="navigateTo('praktik')"><i class="fa-solid fa-stopwatch"></i> Aktivitas Praktik</button>
+      <button class="nav-btn guru-only hidden" data-view="penilaian-guru" onclick="navigateTo('penilaian-guru')"><i class="fa-solid fa-chalkboard-user"></i> Penilaian Guru</button>
+      <button class="nav-btn guru-only hidden" data-view="pengaturan" onclick="navigateTo('pengaturan')"><i class="fa-solid fa-gear"></i> Pengaturan</button>
+
+      <div style="margin-top:auto;padding-top:12px;">
+        <button id="logoutBtn" type="button" class="btn btn-danger" style="width:100%;justify-content:center;" onclick="handleLogout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Keluar
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="pageTitle" style="margin:0;font-size:22px;">Beranda</h1>
+          <small id="pageSubtitle" style="color:var(--muted);">Portal Pembelajaran PJOK SMK</small>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="xpBadge" class="badge"><i class="fa-solid fa-bolt"></i> XP: 0</span>
+          <button type="button" class="btn" onclick="refreshAllData()"><i class="fa-solid fa-rotate"></i> Sinkronkan</button>
+        </div>
+      </div>
+
+      <div id="viewContainer"></div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI & STATE APLIKASI
+    // =========================================================================
+    const SESSION_STORAGE_KEY = 'edusport_session_token';
+    const state = {
+      selectedLoginRole: 'MURID',
+      isSubmitting: false,
+      currentView: 'beranda',
+      user: null,
+      xp: 0,
+      materiCatalog: [],
+      activeLingkupId: null,
+      activeSubLingkupId: null,
+      lkpdList: [],
+      activeLkpdId: null,
+      lkpdVersions: [],
+      asesmenList: [],
+      gradeHistory: { asesmenHistory: [], lkpdHistory: [] },
+      fitnessData: { tests: [], checks: [] },
+      pdfDoc: null,
+      pdfPageNum: 1,
+      timerSeconds: 0,
+      timerInterval: null
+    };
+
+    function getSessionToken() {
+      return sessionStorage.getItem(SESSION_STORAGE_KEY) || '';
+    }
+    function setSessionToken(token) {
+      if (token) sessionStorage.setItem(SESSION_STORAGE_KEY, token);
+      else sessionStorage.removeItem(SESSION_STORAGE_KEY);
+    }
+
+    function showToast(message, type = 'info') {
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = message;
+      document.getElementById('toastContainer').appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function setLoading(show, text = 'Memproses data...') {
+      const overlay = document.getElementById('loadingOverlay');
+      document.getElementById('loadingText').textContent = text;
+      overlay.classList.toggle('hidden', !show);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    // Wrapper google.script.run berbasis Promise
+    function callBackend(fnName, payload = {}, loadingText = null) {
+      return new Promise((resolve, reject) => {
+        if (typeof google === 'undefined' || !google.script || !google.script.run) {
+          reject(new Error('Lingkungan google.script.run tidak tersedia.'));
+          return;
+        }
+        if (loadingText) setLoading(true, loadingText);
+        google.script.run
+          .withSuccessHandler((res) => {
+            if (loadingText) setLoading(false);
+            if (!res || res.success !== true) {
+              const code = (res && res.errorCode) || '';
+              if (['SESSION_MISSING', 'SESSION_EXPIRED', 'SESSION_REVOKED'].includes(code)) {
+                clearSessionState();
+                showToast((res && res.message) || 'Sesi berakhir, silakan login ulang.', 'error');
+              }
+              reject(Object.assign(new Error((res && res.message) || 'Operasi gagal.'), { errorCode: code }));
+              return;
+            }
+            resolve(res);
+          })
+          .withFailureHandler((err) => {
+            if (loadingText) setLoading(false);
+            reject(new Error((err && err.message) || 'Kesalahan jaringan/server.'));
+          })[fnName](payload);
+      });
+    }
+
+    // =========================================================================
+    // AUTENTIKASI, SESI & PROFIL
+    // =========================================================================
+    function selectRole(role) {
+      state.selectedLoginRole = role === 'GURU' ? 'GURU' : 'MURID';
+      document.getElementById('roleBtnMurid').classList.toggle('active', state.selectedLoginRole === 'MURID');
+      document.getElementById('roleBtnGuru').classList.toggle('active', state.selectedLoginRole === 'GURU');
+    }
+
+    function showForgotHelp() {
+      showToast('Hubungi Guru/Admin SMK untuk reset NISN/NIP atau kata sandi.', 'info');
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const errEl = document.getElementById('loginErrorMsg');
+      errEl.classList.add('hidden');
+
+      state.isSubmitting = true;
+      document.getElementById('loginSubmitBtn').disabled = true;
+      try {
+        const res = await callBackend('loginUser', {
+          username,
+          password,
+          role: state.selectedLoginRole,
+          deviceInfo: navigator.userAgent.slice(0, 120)
+        }, 'Memverifikasi akun...');
+
+        setSessionToken(res.data.sessionToken);
+        document.getElementById('loginPassword').value = '';
+        await unlockAppShell(res.data.user);
+        showToast(res.message || 'Login berhasil', 'success');
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+        document.getElementById('loginSubmitBtn').disabled = false;
+      }
+    }
+
+    function clearSessionState() {
+      setSessionToken('');
+      state.user = null;
+      state.materiCatalog = [];
+      state.lkpdList = [];
+      state.lkpdVersions = [];
+      state.asesmenList = [];
+      state.gradeHistory = { asesmenHistory: [], lkpdHistory: [] };
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('loginGate').classList.remove('hidden');
+    }
+
+    async function callBackendLogout() {
+      const token = getSessionToken();
+      if (!token) return;
+      try {
+        await callBackend('logoutUser', { sessionToken: token });
+      } catch (_) {
+        // Idempoten saat logout
+      }
+    }
+
+    async function handleLogout() {
+      const btn = document.getElementById('logoutBtn');
+      btn.disabled = true;
+      setLoading(true, 'Mengakhiri sesi...');
+      await callBackendLogout();
+      clearSessionState();
+      setLoading(false);
+      btn.disabled = false;
+      showToast('Anda telah keluar dari sesi.', 'info');
+    }
+
+    function applyUserIdentity(user) {
+      state.user = user;
+      document.getElementById('sidebarInitials').textContent = user.initials || 'US';
+      document.getElementById('sidebarName').textContent = user.nama || 'Pengguna';
+      document.getElementById('sidebarMeta').textContent =
+        user.role === 'MURID'
+          ? `${user.kelas || '-'} • ${user.sekolah || ''}`
+          : `Guru • ${user.sekolah || ''}`;
+      document.getElementById('roleBadge').textContent = user.role;
+    }
+
+    function applyRoleAccess(role) {
+      const isGuru = role === 'GURU';
+      document.querySelectorAll('.guru-only').forEach((el) => el.classList.toggle('hidden', !isGuru));
+    }
+
+    async function unlockAppShell(user) {
+      applyUserIdentity(user);
+      applyRoleAccess(user.role);
+      document.getElementById('loginGate').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      await refreshAllData();
+      navigateTo('beranda');
+    }
+
+    async function hasActiveSession() {
+      const token = getSessionToken();
+      if (!token) return false;
+      try {
+        const res = await callBackend('validateSession', { sessionToken: token }, 'Memulihkan sesi...');
+        const profileRes = await callBackend('getUserProfile', { sessionToken: token });
+        await unlockAppShell(profileRes.data || res.data.user);
+        return true;
+      } catch (_) {
+        clearSessionState();
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // SINKRONISASI DATA & NAVIGASI
+    // =========================================================================
+    async function refreshAllData() {
+      const token = getSessionToken();
+      if (!token) return;
+      setLoading(true, 'Menyinkronkan data...');
+      try {
+        const [matRes, lkpdRes, asmRes, histRes, fitRes] = await Promise.all([
+          callBackend('getMateriCatalog', { sessionToken: token, includeInactive: state.user?.role === 'GURU' }),
+          callBackend('listLKPD', { sessionToken: token }),
+          callBackend('listAsesmen', { sessionToken: token, includeInactive: state.user?.role === 'GURU' }),
+          callBackend('getStudentGradeHistory', { sessionToken: token, filterJenis: 'ALL' }),
+          callBackend('getFitnessResults', { sessionToken: token })
+        ]);
+        state.materiCatalog = matRes.data.items || [];
+        state.lkpdList = lkpdRes.data.items || [];
+        state.asesmenList = asmRes.data.items || [];
+        state.gradeHistory = histRes.data || { asesmenHistory: [], lkpdHistory: [] };
+        state.fitnessData = fitRes.data || { tests: [], checks: [] };
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function navigateTo(view) {
+      const isGuru = state.user && state.user.role === 'GURU';
+      if (['penilaian-guru', 'pengaturan'].includes(view) && !isGuru) {
+        showToast('Akses menu ini khusus peran GURU.', 'error');
+        view = 'beranda';
+      }
+      state.currentView = view;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      const titles = {
+        beranda: ['Beranda', 'Ringkasan materi, LKPD, asesmen, dan kebugaran'],
+        materi: ['Materi (8 Lingkup)', 'Katalog kurikulum, TP, bahan ajar PDF, dan video'],
+        lkpd: ['LKPD & Versi Tugas', 'Pengumpulan tugas berversi & histori revisi'],
+        asesmen: ['Asesmen', 'Tautan asesmen per TP & penyimpanan percobaan'],
+        riwayat: ['Riwayat Nilai', 'Seluruh percobaan asesmen & penilaian LKPD'],
+        kebugaran: ['Pantauan Kebugaran', 'Kalkulator IMT, zona nadi & hasil TKPN'],
+        praktik: ['Aktivitas Praktik', 'Timer latihan mandiri & logbook XP'],
+        'penilaian-guru': ['Penilaian Guru', 'Pilih versi LKPD & simpan nilai/umpan balik'],
+        pengaturan: ['Pengaturan Aplikasi', 'Banner lingkup, upload bahan ajar & master LKPD']
+      };
+      const [title, sub] = titles[view] || ['EduSport-SMK', ''];
+      document.getElementById('pageTitle').textContent = title;
+      document.getElementById('pageSubtitle').textContent = sub;
+
+      const renderers = {
+        beranda: renderBerandaView,
+        materi: renderMateriView,
+        lkpd: renderLKPDView,
+        asesmen: renderAsesmenView,
+        riwayat: renderRiwayatNilaiView,
+        kebugaran: renderPantauanKebugaranView,
+        praktik: renderAktivitasPraktikView,
+        'penilaian-guru': renderPenilaianGuruView,
+        pengaturan: renderPengaturanView
+      };
+      (renderers[view] || renderBerandaView)();
+    }
+
+    // =========================================================================
+    // RENDER VIEWS
+    // =========================================================================
+    function renderBerandaView() {
+      const container = document.getElementById('viewContainer');
+      const totalLkpdSubmitted = state.lkpdList.filter((l) => l.latestVersion > 0).length;
+      const totalAttempts = (state.gradeHistory.asesmenHistory || []).length;
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3>Selamat datang, ${escapeHtml(state.user?.nama || '')}</h3>
+            <p style="color:var(--muted);">Peran terverifikasi: <strong>${escapeHtml(state.user?.role || '')}</strong></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <span class="badge"><i class="fa-solid fa-layer-group"></i> ${state.materiCatalog.length} Lingkup Materi</span>
+              <span class="badge"><i class="fa-solid fa-file-check"></i> ${totalLkpdSubmitted}/${state.lkpdList.length} LKPD Terkumpul</span>
+              <span class="badge"><i class="fa-solid fa-list-check"></i> ${totalAttempts} Percobaan Asesmen</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Kalkulator IMT & Zona Nadi</h3>
+            <form onsubmit="submitFitnessCheckForm(event)">
+              <div class="grid-2" style="gap:8px;">
+                <div class="field"><label>Berat (kg)</label><input id="imtBerat" type="number" step="0.1" value="60" required /></div>
+                <div class="field"><label>Tinggi (cm)</label><input id="imtTinggi" type="number" step="0.1" value="170" required /></div>
+                <div class="field"><label>Usia (th)</label><input id="imtUsia" type="number" value="17" required /></div>
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-calculator"></i> Hitung & Simpan</button>
+            </form>
+            <div id="imtResultBox" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMateriView() {
+      const container = document.getElementById('viewContainer');
+      const cards = state.materiCatalog.map((m) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge"><i class="fa-solid ${escapeHtml(m.icon || 'fa-book')}"></i> ${escapeHtml(m.kategori)}</span>
+            <small style="color:var(--muted);">${escapeHtml(m.durasi || '')}</small>
+          </div>
+          <h3 style="margin:10px 0 6px;">${escapeHtml(m.judul)}</h3>
+          <p style="color:var(--muted);font-size:13px;">${escapeHtml(m.deskripsi)}</p>
+          <button type="button" class="btn btn-primary" onclick="openLingkupDetail('${escapeHtml(m.materiId)}')">
+            Lihat Sub-Lingkup (${(m.subLingkup || []).length})
+          </button>
+        </div>
+      `).join('');
+      container.innerHTML = `<div class="grid-2">${cards || '<div class="card">Belum ada data materi di database.</div>'}</div>`;
+    }
+
+    function openLingkupDetail(materiId) {
+      state.activeLingkupId = materiId;
+      const lingkup = state.materiCatalog.find((m) => m.materiId === materiId);
+      if (!lingkup) return;
+      const subs = (lingkup.subLingkup || []).map((s) => `
+        <div class="card">
+          <h4>${escapeHtml(s.judul)}</h4>
+          <p style="font-size:13px;color:var(--muted);">${escapeHtml(s.deskripsi || '')}</p>
+          <div style="margin-bottom:8px;">
+            <strong>TP:</strong>
+            <ul>${(s.tujuan || []).map((t) => `<li>${escapeHtml(t.kodeTp)}: ${escapeHtml(t.deskripsiTp)}</li>`).join('') || '<li>-</li>'}</ul>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${s.fileBahanAjar ? `<a class="btn" href="${escapeHtml(s.fileBahanAjar.viewUrl)}" target="_blank" rel="noopener"><i class="fa-solid fa-file-pdf"></i> Buka Bahan Ajar</a>` : ''}
+            ${s.videoLink ? `<a class="btn" href="${escapeHtml(s.videoLink)}" target="_blank" rel="noopener"><i class="fa-solid fa-video"></i> Tonton Video</a>` : ''}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('viewContainer').innerHTML = `
+        <button type="button" class="btn" style="margin-bottom:12px;" onclick="renderMateriView()"><i class="fa-solid fa-arrow-left"></i> Kembali ke 8 Lingkup</button>
+        <div class="card"><h3>${escapeHtml(lingkup.judul)}</h3><p>${escapeHtml(lingkup.deskripsi)}</p></div>
+        <div class="grid-2">${subs || '<div class="card">Belum ada sub-lingkup.</div>'}</div>
+      `;
+    }
+
+    async function renderLKPDView() {
+      const container = document.getElementById('viewContainer');
+      if (!state.activeLkpdId && state.lkpdList.length > 0) {
+        state.activeLkpdId = state.lkpdList[0].lkpdId;
+      }
+      const options = state.lkpdList.map((l) => `
+        <option value="${escapeHtml(l.lkpdId)}" ${l.lkpdId === state.activeLkpdId ? 'selected' : ''}>
+          ${escapeHtml(l.kode)} - ${escapeHtml(l.judul)} (v${l.latestVersion || 0})
+        </option>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="field">
+            <label for="lkpdSelect">Pilih LKPD</label>
+            <select id="lkpdSelect" onchange="selectActiveLkpd(this.value)">${options}</select>
+          </div>
+          <div id="lkpdDetailBox"></div>
+        </div>
+        ${state.user?.role === 'MURID' ? `
+        <div class="card">
+          <h3>Kumpulkan / Revisi Tugas LKPD (Sistem Versi)</h3>
+          <form id="lkpdSubmitForm" onsubmit="submitLkpdForm(event)">
+            <div class="field">
+              <label for="lkpdJawaban">Jawaban / Analisis</label>
+              <textarea id="lkpdJawaban" rows="4" required></textarea>
+            </div>
+            <div class="field">
+              <label for="lkpdCatatan">Catatan Revisi (opsional untuk versi ≥ 2)</label>
+              <input id="lkpdCatatan" type="text" />
+            </div>
+            <div class="field">
+              <label for="lkpdFile">Lampiran Dokumen (PDF/DOCX/JPG/PNG, maks 10MB)</label>
+              <input id="lkpdFile" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" />
+            </div>
+            <button id="lkpdSubmitBtn" type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Kirim Versi Baru</button>
+          </form>
+        </div>` : ''}
+        <div class="card">
+          <h3>Riwayat Versi Pengumpulan</h3>
+          <div id="lkpdVersionsBox">Memuat riwayat versi...</div>
+        </div>
+      `;
+      if (state.activeLkpdId) await selectActiveLkpd(state.activeLkpdId);
+    }
+
+    async function selectActiveLkpd(lkpdId) {
+      state.activeLkpdId = lkpdId;
+      const item = state.lkpdList.find((l) => l.lkpdId === lkpdId);
+      const detailBox = document.getElementById('lkpdDetailBox');
+      if (item && detailBox) {
+        detailBox.innerHTML = `
+          <p><strong>${escapeHtml(item.kode)}</strong> • Estimasi ${item.estimasiMenit} menit • Status terakhir: <span class="badge">${escapeHtml(item.latestStatus)}</span></p>
+          <p>${escapeHtml(item.deskripsi)}</p>
+        `;
+      }
+      try {
+        const res = await callBackend('getLKPDSubmissionHistory', {
+          sessionToken: getSessionToken(),
+          lkpdId
+        });
+        state.lkpdVersions = res.data.versions || [];
+        renderLkpdVersionsTable();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function renderLkpdVersionsTable() {
+      const box = document.getElementById('lkpdVersionsBox');
+      if (!box) return;
+      if (!state.lkpdVersions.length) {
+        box.innerHTML = '<p style="color:var(--muted);">Belum ada pengumpulan untuk LKPD ini.</p>';
+        return;
+      }
+      const rows = state.lkpdVersions.map((v) => `
+        <tr>
+          <td><strong>v${v.versi}</strong> ${v.isSelectedForGrading ? '<span class="badge badge-success">Dipilih Guru</span>' : ''}</td>
+          <td>${escapeHtml(v.namaMurid)} (${escapeHtml(v.kelas)})</td>
+          <td>${escapeHtml(v.jawabanTeks)}</td>
+          <td>${escapeHtml(v.catatanRevisi || '-')}</td>
+          <td>${v.grade ? `<strong>${v.grade.nilai}</strong> — ${escapeHtml(v.grade.umpanBalik || '')}` : '<span class="badge badge-warning">Belum dinilai</span>'}</td>
+          <td><small>${escapeHtml(v.submittedAt)}</small></td>
+        </tr>
+      `).join('');
+      box.innerHTML = `<table><thead><tr><th>Versi</th><th>Murid</th><th>Jawaban</th><th>Catatan Revisi</th><th>Nilai</th><th>Waktu</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const parts = String(reader.result || '').split(',');
+          resolve(parts[1] || '');
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitLkpdForm(event) {
+      event.preventDefault();
+      if (state.isSubmitting || !state.activeLkpdId) return;
+      const btn = document.getElementById('lkpdSubmitBtn');
+      const jawabanTeks = document.getElementById('lkpdJawaban').value.trim();
+      const catatanRevisi = document.getElementById('lkpdCatatan').value.trim();
+      const fileInput = document.getElementById('lkpdFile');
+      const attachments = [];
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        const base64Data = await fileToBase64(f);
+        attachments.push({ fileName: f.name, mimeType: f.type, base64Data });
+      }
+
+      state.isSubmitting = true;
+      if (btn) btn.disabled = true;
+      try {
+        const res = await callBackend('submitLKPD', {
+          sessionToken: getSessionToken(),
+          lkpdId: state.activeLkpdId,
+          jawabanTeks,
+          catatanRevisi,
+          attachments
+        }, 'Mengunggah versi LKPD...');
+        showToast(res.message || 'Tugas LKPD tersimpan', 'success');
+        document.getElementById('lkpdJawaban').value = '';
+        document.getElementById('lkpdCatatan').value = '';
+        if (fileInput) fileInput.value = '';
+        const lkpdRes = await callBackend('listLKPD', { sessionToken: getSessionToken() });
+        state.lkpdList = lkpdRes.data.items || [];
+        await renderLKPDView();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function renderAsesmenView() {
+      const container = document.getElementById('viewContainer');
+      const cards = state.asesmenList.map((a) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;">
+            <span class="badge">${escapeHtml(a.jenis)}</span>
+            <small style="color:var(--muted);">${escapeHtml(a.materiId)}</small>
+          </div>
+          <h4>${escapeHtml(a.judul)}</h4>
+          <p style="font-size:12px;color:var(--muted);">TP: ${(a.tpList || []).map((t) => t.kodeTp).join(', ') || '-'}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${a.urlEksternal ? `<a class="btn" href="${escapeHtml(a.urlEksternal)}" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Soal</a>` : ''}
+            ${state.user?.role === 'MURID' ? `<button type="button" class="btn btn-primary" onclick="submitQuizAttempt('${escapeHtml(a.asesmenId)}')">Catat Percobaan Asesmen</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      container.innerHTML = `<div class="grid-2">${cards || '<div class="card">Belum ada asesmen terdaftar.</div>'}</div>`;
+    }
+
+    async function submitQuizAttempt(asesmenId) {
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      try {
+        const res = await callBackend('submitAsesmenAttempt', {
+          sessionToken: getSessionToken(),
+          asesmenId,
+          startedAt: new Date().toISOString(),
+          answers: []
+        }, 'Menyimpan percobaan asesmen...');
+        showToast(res.message || 'Percobaan tersimpan', 'success');
+        const histRes = await callBackend('getStudentGradeHistory', { sessionToken: getSessionToken(), filterJenis: 'ALL' });
+        state.gradeHistory = histRes.data || state.gradeHistory;
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    function renderRiwayatNilaiView() {
+      const container = document.getElementById('viewContainer');
+      const asmRows = (state.gradeHistory.asesmenHistory || []).map((a) => `
+        <tr>
+          <td>${escapeHtml(a.judul)}</td>
+          <td><strong>#${a.attemptNo}</strong></td>
+          <td>${a.skorOtomatis}</td>
+          <td><strong>${a.nilaiFinal}</strong></td>
+          <td><small>${escapeHtml(a.submittedAt)}</small></td>
+        </tr>
+      `).join('');
+      const lkpdRows = (state.gradeHistory.lkpdHistory || []).map((g) => `
+        <tr>
+          <td>${escapeHtml(g.kode)} - ${escapeHtml(g.judul)}</td>
+          <td>v${g.versi}</td>
+          <td><strong>${g.nilai}</strong></td>
+          <td>${g.isActiveGrade ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge">Histori</span>'}</td>
+          <td>${escapeHtml(g.umpanBalik || '-')}</td>
+        </tr>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="card">
+          <h3>Riwayat Nilai Asesmen (Append-Only)</h3>
+          <table><thead><tr><th>Asesmen</th><th>Percobaan</th><th>Skor Otomatis</th><th>Nilai Final</th><th>Waktu</th></tr></thead><tbody>${asmRows || '<tr><td colspan="5">Belum ada riwayat asesmen.</td></tr>'}</tbody></table>
+        </div>
+        <div class="card">
+          <h3>Riwayat Nilai LKPD (Per Versi)</h3>
+          <table><thead><tr><th>LKPD</th><th>Versi</th><th>Nilai</th><th>Status</th><th>Umpan Balik</th></tr></thead><tbody>${lkpdRows || '<tr><td colspan="5">Belum ada nilai LKPD.</td></tr>'}</tbody></table>
+        </div>
+      `;
+    }
+
+    function renderPantauanKebugaranView() {
+      const container = document.getElementById('viewContainer');
+      const rows = (state.fitnessData.checks || []).map((c) => `
+        <tr><td>${c.berat_kg} kg</td><td>${c.tinggi_cm} cm</td><td><strong>${c.imt}</strong></td><td>${c.zona_nadi_min}–${c.zona_nadi_max} bpm</td><td><small>${escapeHtml(c.checked_at)}</small></td></tr>
+      `).join('');
+      container.innerHTML = `<div class="card"><h3>Riwayat Pemeriksaan IMT & Zona Nadi</h3><table><thead><tr><th>Berat</th><th>Tinggi</th><th>IMT</th><th>Zona Nadi</th><th>Waktu</th></tr></thead><tbody>${rows || '<tr><td colspan="5">Belum ada data.</td></tr>'}</tbody></table></div>`;
+    }
+
+    async function submitFitnessCheckForm(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      try {
+        const res = await callBackend('saveFitnessCheck', {
+          sessionToken: getSessionToken(),
+          beratKg: Number(document.getElementById('imtBerat').value),
+          tinggiCm: Number(document.getElementById('imtTinggi').value),
+          usiaTh: Number(document.getElementById('imtUsia').value)
+        }, 'Menyimpan data kebugaran...');
+        document.getElementById('imtResultBox').innerHTML =
+          `<span class="badge badge-success">IMT: ${res.data.imt}</span> <span class="badge">Zona Nadi: ${res.data.zonaNadiMin}–${res.data.zonaNadiMax} bpm</span>`;
+        showToast(res.message, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    function renderAktivitasPraktikView() {
+      const container = document.getElementById('viewContainer');
+      container.innerHTML = `
+        <div class="card">
+          <h3>Timer Latihan Mandiri</h3>
+          <div style="font-size:32px;font-weight:800;margin:10px 0;" id="timerDisplay">00:00</div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-primary" onclick="startWorkoutTimer()">Mulai</button>
+            <button type="button" class="btn" onclick="pauseWorkoutTimer()">Jeda</button>
+            <button type="button" class="btn" onclick="resetWorkoutTimer()">Reset</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Catat Logbook Praktik</h3>
+          <form onsubmit="submitPraktikLog(event)">
+            <div class="field"><label>Kategori Lingkup</label><input id="praktikKategori" value="Olahraga Permainan" required /></div>
+            <div class="field"><label>Durasi</label><input id="praktikDurasi" value="30 menit" required /></div>
+            <div class="field"><label>Denyut Nadi (BPM)</label><input id="praktikNadi" type="number" value="135" required /></div>
+            <button type="submit" class="btn btn-primary">Simpan Logbook</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function startWorkoutTimer() {
+      if (state.timerInterval) return;
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds += 1;
+        const m = String(Math.floor(state.timerSeconds / 60)).padStart(2, '0');
+        const s = String(state.timerSeconds % 60).padStart(2, '0');
+        const el = document.getElementById('timerDisplay');
+        if (el) el.textContent = `${m}:${s}`;
+      }, 1000);
+    }
+    function pauseWorkoutTimer() { clearInterval(state.timerInterval); state.timerInterval = null; }
+    function resetWorkoutTimer() { pauseWorkoutTimer(); state.timerSeconds = 0; const el = document.getElementById('timerDisplay'); if (el) el.textContent = '00:00'; }
+
+    async function submitPraktikLog(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      try {
+        const res = await callBackend('createPracticeLog', {
+          sessionToken: getSessionToken(),
+          lingkupKategori: document.getElementById('praktikKategori').value.trim(),
+          durasi: document.getElementById('praktikDurasi').value.trim(),
+          denyutNadiBpm: Number(document.getElementById('praktikNadi').value),
+          xpEarned: 25
+        }, 'Menyimpan logbook praktik...');
+        state.xp += Number(res.data.xpEarned || 0);
+        document.getElementById('xpBadge').innerHTML = `<i class="fa-solid fa-bolt"></i> XP: ${state.xp}`;
+        showToast(res.message, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    async function renderPenilaianGuruView() {
+      const container = document.getElementById('viewContainer');
+      if (!state.activeLkpdId && state.lkpdList.length > 0) state.activeLkpdId = state.lkpdList[0].lkpdId;
+      const options = state.lkpdList.map((l) => `<option value="${escapeHtml(l.lkpdId)}" ${l.lkpdId === state.activeLkpdId ? 'selected' : ''}>${escapeHtml(l.kode)} - ${escapeHtml(l.judul)}</option>`).join('');
+      container.innerHTML = `
+        <div class="card">
+          <div class="field"><label>Pilih LKPD untuk Dinilai</label><select id="guruLkpdSelect" onchange="loadGuruSubmissions(this.value)">${options}</select></div>
+          <div id="guruVersionsList">Memuat versi pengumpulan murid...</div>
+        </div>
+      `;
+      if (state.activeLkpdId) await loadGuruSubmissions(state.activeLkpdId);
+    }
+
+    async function loadGuruSubmissions(lkpdId) {
+      state.activeLkpdId = lkpdId;
+      const res = await callBackend('getLKPDSubmissionHistory', { sessionToken: getSessionToken(), lkpdId });
+      const versions = res.data.versions || [];
+      const box = document.getElementById('guruVersionsList');
+      if (!versions.length) {
+        box.innerHTML = '<p style="color:var(--muted);">Belum ada pengumpulan murid.</p>';
+        return;
+      }
+      const rows = versions.map((v) => `
+        <tr>
+          <td><strong>${escapeHtml(v.namaMurid)}</strong><br><small>${escapeHtml(v.kelas)}</small></td>
+          <td><strong>v${v.versi}</strong> ${v.isSelectedForGrading ? '<span class="badge badge-success">Aktif Dinilai</span>' : ''}</td>
+          <td>${escapeHtml(v.jawabanTeks)}</td>
+          <td><input id="nilai_${escapeHtml(v.submissionId)}" type="number" min="0" max="100" value="${v.grade ? v.grade.nilai : ''}" style="width:74px;" /></td>
+          <td><input id="umpan_${escapeHtml(v.submissionId)}" type="text" value="${escapeHtml(v.grade ? v.grade.umpanBalik : '')}" placeholder="Umpan balik" /></td>
+          <td><button type="button" class="btn btn-primary" onclick="submitGuruGrade('${escapeHtml(v.submissionId)}')">Simpan Nilai Versi Ini</button></td>
+        </tr>
+      `).join('');
+      box.innerHTML = `<table><thead><tr><th>Murid</th><th>Versi</th><th>Jawaban</th><th>Nilai</th><th>Umpan Balik</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    async function submitGuruGrade(submissionId) {
+      if (state.isSubmitting) return;
+      const nilai = Number(document.getElementById(`nilai_${submissionId}`).value);
+      const umpanBalik = document.getElementById(`umpan_${submissionId}`).value.trim();
+      state.isSubmitting = true;
+      try {
+        const res = await callBackend('gradeLKPDSubmission', {
+          sessionToken: getSessionToken(),
+          submissionId,
+          nilai,
+          umpanBalik,
+          status: 'GRADED'
+        }, 'Menyimpan penilaian versi LKPD...');
+        showToast(res.message, 'success');
+        await loadGuruSubmissions(state.activeLkpdId);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    function renderPengaturanView() {
+      const options = state.materiCatalog.map((m) => `<option value="${escapeHtml(m.materiId)}">${escapeHtml(m.judul)}</option>`).join('');
+      document.getElementById('viewContainer').innerHTML = `
+        <div class="card">
+          <h3>Perbarui Banner Lingkup Materi</h3>
+          <form onsubmit="submitBannerUpdate(event)">
+            <div class="field"><label>Lingkup</label><select id="bannerMateriId">${options}</select></div>
+            <div class="field"><label>Judul Banner</label><input id="bannerJudul" required /></div>
+            <div class="field"><label>Deskripsi</label><textarea id="bannerDeskripsi" rows="3" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Simpan Banner</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function submitBannerUpdate(event) {
+      event.preventDefault();
+      if (state.isSubmitting) return;
+      state.isSubmitting = true;
+      try {
+        const res = await callBackend('updateMateriBanner', {
+          sessionToken: getSessionToken(),
+          materiId: document.getElementById('bannerMateriId').value,
+          judul: document.getElementById('bannerJudul').value.trim(),
+          deskripsi: document.getElementById('bannerDeskripsi').value.trim()
+        }, 'Memperbarui banner...');
+        showToast(res.message, 'success');
+        const matRes = await callBackend('getMateriCatalog', { sessionToken: getSessionToken(), includeInactive: true });
+        state.materiCatalog = matRes.data.items || [];
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        state.isSubmitting = false;
+      }
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      hasActiveSession();
+    });
+  </script>
+</body>
+</html>

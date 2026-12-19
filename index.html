@@ -332,7 +332,7 @@
     function callBackend(fnName, payload = {}, loadingText = null) {
       return new Promise((resolve, reject) => {
         if (typeof google === 'undefined' || !google.script || !google.script.run) {
-          reject(new Error('Lingkungan google.script.run tidak tersedia.'));
+          reject(new Error('https://script.google.com/macros/s/AKfycbyqCdOli12unA3tlbDGqhDt5XRt1cnBFjpSFg-uMOV4UOgKzScVJ8h1jS7o85tvm198/exec'));
           return;
         }
         if (loadingText) setLoading(true, loadingText);

@@ -1,0 +1,2893 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ePJOK SMK - Belajar Aktif, Bergerak Sehat, Siap Menghadapi Dunia Kerja</title>
+
+    <!-- ========================================================================= -->
+    <!-- TITIK SISIPKAN GAS URL (GOOGLE APPS SCRIPT WEB APP DEPLOYMENT URL)        -->
+    <!-- Ganti nilai GAS_WEBAPP_URL di bawah dengan URL hasil Deploy -> Web App    -->
+    <!-- Contoh: "https://script.google.com/macros/s/AKfycbxxxxxxxx/exec"          -->
+    <!-- ========================================================================= -->
+    <script>
+        window.EPJOK_CONFIG = {
+            GAS_WEBAPP_URL: "PASTE_URL_WEB_APP_GAS_ANDA_DI_SINI", // <-- SISIPKAN GAS URL DI SINI
+            SPREADSHEET_ID: "1pIYOM09qTI6NfXM_twKpO6ntpn2ua08MUX2mo5vp3vs",
+            DRIVE_FOLDER_ID: "1NqGTjOuwk04-WX1YMLsASMe8b0kq78jN"
+        };
+    </script>
+
+    <!-- Google Fonts: Montserrat (Italic Tegas & Dinamis untuk Judul), Kanit (Energik untuk Banner), & Inter (Bersih untuk Materi Bacaan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kanit:ital,wght@1,700;1,800;1,900&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 for Sporty Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- PDF.js untuk Preview PDF langsung ke Canvas (mengatasi blokir iframe blob URL) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* Konfigurasi Desain Token Tema: Athletic Energetic & Gamified */
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F1A36',
+                            dark: '#0A1128',
+                            light: '#192952'
+                        },
+                        electric: {
+                            DEFAULT: '#0066FF',
+                            hover: '#0052CC',
+                            light: '#EBF3FF'
+                        },
+                        neon: {
+                            DEFAULT: '#00E676',
+                            dark: '#00A854',
+                            light: '#E6FFF2'
+                        },
+                        action: {
+                            DEFAULT: '#FF5722',
+                            hover: '#E64A19',
+                            light: '#FFF0EB'
+                        },
+                        surface: {
+                            light: '#F8FAFC',
+                            soft: '#F1F5F9',
+                            gray: '#64748B'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(10, 17, 40, 0.06), 0 8px 10px -6px rgba(0, 102, 255, 0.05)',
+                        'card-hover': '0 22px 32px -10px rgba(0, 102, 255, 0.22), 0 10px 15px -5px rgba(10, 17, 40, 0.08)',
+                        'action-glow': '0 10px 22px -6px rgba(255, 87, 34, 0.5)',
+                        'electric-glow': '0 10px 22px -6px rgba(0, 102, 255, 0.45)',
+                        'neon-glow': '0 0 18px rgba(0, 230, 118, 0.45)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================== CUSTOM UTILITIES: ATHLETIC ENERGETIC & GAMIFIED ==================== */
+        :root {
+            --color-electric: #0066FF;
+            --color-neon: #00E676;
+            --color-bg-light: #F8FAFC;
+            --color-action: #FF5722;
+            --color-navy-dark: #0A1128;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: #F8FAFC;
+            color: #0F1A36;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Tipografi Judul: Tegas, Miring (Italic), Dinamis */
+        .font-display {
+            font-family: 'Montserrat', sans-serif;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        /* Tipografi Khusus Banner Utama: Lebih Energik, Tajam & Cepat */
+        .font-energetic {
+            font-family: 'Kanit', 'Montserrat', sans-serif;
+            font-style: italic;
+            letter-spacing: 0.01em;
+            text-shadow: 0 4px 18px rgba(0, 102, 255, 0.35);
+        }
+
+        /* Pola Garis Diagonal Atletik untuk Banner & Header Gelap */
+        .athletic-banner {
+            background-image:
+                repeating-linear-gradient(
+                    -18deg,
+                    rgba(255, 255, 255, 0.03) 0px,
+                    rgba(255, 255, 255, 0.03) 2px,
+                    transparent 2px,
+                    transparent 18px
+                ),
+                linear-gradient(135deg, #0A1128 0%, #0E1F4D 52%, #0047B3 100%);
+        }
+
+        /* Pola Aksen Halus pada Sidebar */
+        .athletic-sidebar {
+            background-image:
+                radial-gradient(circle at 0% 0%, rgba(0, 102, 255, 0.22) 0%, transparent 45%),
+                linear-gradient(180deg, #0A1128 0%, #0D1733 100%);
+        }
+
+        /* Sidebar Transition */
+        .sidebar-transition {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Card Hover Animation: Gamified Lift & Electric Accent */
+        .sport-card {
+            position: relative;
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .sport-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Tombol Aksi Utama (Oranye Terang #FF5722) dengan Efek Energetik */
+        .btn-energetic {
+            background: linear-gradient(135deg, #FF5722 0%, #FF7043 100%);
+            box-shadow: 0 10px 20px -6px rgba(255, 87, 34, 0.5);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-energetic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 26px -6px rgba(255, 87, 34, 0.62);
+            filter: brightness(1.04);
+        }
+        .btn-energetic:active {
+            transform: translateY(0px);
+        }
+
+        /* Indikator Denyut Hijau Neon (Gamified Active Status) */
+        @keyframes neonPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.65);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(0, 230, 118, 0);
+            }
+        }
+        .neon-dot {
+            animation: neonPulse 2s infinite;
+        }
+
+        /* Page Transition Animation */
+        .fade-in-up {
+            animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAFC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0066FF;
+        }
+
+        html.dark ::-webkit-scrollbar-track {
+            background: #0C142B;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #2A3F73;
+        }
+
+        /* Hide scrollbar for horizontal scroll pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ==================== LOGIN GATE OVERLAY ==================== */
+        #login-gate {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            overflow-y: auto;
+            overflow-x: clip;
+            background-image:
+                repeating-linear-gradient(
+                    -18deg,
+                    rgba(255, 255, 255, 0.025) 0px,
+                    rgba(255, 255, 255, 0.025) 2px,
+                    transparent 2px,
+                    transparent 22px
+                ),
+                radial-gradient(circle at 15% 20%, rgba(0, 102, 255, 0.32) 0%, transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(0, 230, 118, 0.16) 0%, transparent 40%),
+                linear-gradient(135deg, #0A1128 0%, #0D1733 55%, #0B2560 100%);
+        }
+
+        /* ==================== MODE GELAP (DARK MODE) ==================== */
+        html.dark body {
+            background-color: #070C1A;
+            color: #F1F5F9;
+        }
+        html.dark .bg-white {
+            background-color: #111C38 !important;
+            color: #F1F5F9 !important;
+        }
+        html.dark .bg-white\/90 {
+            background-color: rgba(17, 28, 56, 0.92) !important;
+        }
+        html.dark .bg-surface-light {
+            background-color: #0C142B !important;
+        }
+        html.dark .bg-surface-soft {
+            background-color: #162447 !important;
+        }
+        html.dark .text-navy {
+            color: #F8FAFC !important;
+        }
+        html.dark .text-slate-700 {
+            color: #CBD5E1 !important;
+        }
+        html.dark .text-surface-gray {
+            color: #94A3B8 !important;
+        }
+        html.dark .border-slate-200,
+        html.dark .border-slate-200\/80,
+        html.dark .border-slate-200\/90,
+        html.dark .border-slate-100,
+        html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        html.dark input,
+        html.dark select,
+        html.dark textarea {
+            background-color: #0C142B !important;
+            color: #F8FAFC !important;
+            border-color: rgba(148, 163, 184, 0.25) !important;
+        }
+        html.dark input::placeholder,
+        html.dark textarea::placeholder {
+            color: #64748B !important;
+        }
+        html.dark .bg-electric-light {
+            background-color: rgba(0, 102, 255, 0.18) !important;
+        }
+        html.dark .bg-neon-light {
+            background-color: rgba(0, 230, 118, 0.15) !important;
+        }
+        html.dark .bg-action-light {
+            background-color: rgba(255, 87, 34, 0.18) !important;
+        }
+        html.dark #detail-modal > div {
+            background-color: #111C38 !important;
+            color: #F1F5F9 !important;
+        }
+        html.dark table thead th {
+            color: #60A5FA !important;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-electric selection:text-white">
+    <!-- ==================== LOGIN GATE ==================== -->
+    <div id="login-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 antialiased selection:bg-electric selection:text-white">
+        <main class="w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl border border-electric/30 bg-navy-dark/80 backdrop-blur-xl grid grid-cols-1 lg:grid-cols-12 fade-in-up">
+
+        <!-- PANEL KIRI: Branding & Visual Atletik (Desktop & Tablet) -->
+        <section class="lg:col-span-6 p-7 sm:p-10 text-white flex flex-col justify-between relative overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
+            <div class="absolute -top-16 -left-16 w-60 h-60 rounded-full bg-electric/25 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -right-12 w-56 h-56 rounded-full bg-neon/15 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-electric via-blue-500 to-neon flex items-center justify-center shadow-electric-glow shrink-0">
+                        <i class="fa-solid fa-person-running text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-black text-2xl tracking-tight block leading-none uppercase">ePJOK <span class="text-neon">SMK</span></span>
+                        <span class="text-[11px] text-blue-200/80 font-semibold tracking-wider uppercase">Digital Sport Platform</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="toggleDarkMode()" aria-label="Mode Gelap atau Terang" title="Mode Gelap / Terang" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-electric text-white flex items-center justify-center transition-colors cursor-pointer">
+                        <i id="theme-icon-login" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-[10px] font-extrabold uppercase tracking-wider">
+                        <span class="w-1.5 h-1.5 rounded-full bg-neon neon-dot"></span>
+                        Online
+                    </span>
+                </div>
+            </div>
+
+            <div class="relative z-10 my-8 lg:my-0 space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-blue-100">
+                    <i class="fa-solid fa-bolt text-neon"></i>
+                    <span>Kurikulum Merdeka • PJOK SMK</span>
+                </div>
+                <h1 class="font-energetic font-black text-3xl sm:text-4xl leading-tight uppercase">
+                    Belajar Aktif,
+                    <span class="block text-neon">Bergerak Sehat,</span>
+                    Siap Kerja!
+                </h1>
+                <p class="text-blue-100/80 text-sm leading-relaxed max-w-md">
+                    Masuk ke portal pembelajaran untuk mengakses 8 lingkup materi PJOK, LKPD digital, asesmen berbasis TP, dan pantauan kebugaran jasmani.
+                </p>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-3 gap-2.5 pt-4 border-t border-white/10">
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="font-display font-black text-lg text-neon leading-none">8</p>
+                    <p class="text-[11px] text-blue-200/80 font-semibold mt-1">Lingkup Materi</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="font-display font-black text-lg text-white leading-none">LKPD</p>
+                    <p class="text-[11px] text-blue-200/80 font-semibold mt-1">Digital & Praktik</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <p class="font-display font-black text-lg text-action leading-none">RBAC</p>
+                    <p class="text-[11px] text-blue-200/80 font-semibold mt-1">Murid & Guru</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PANEL KANAN: Formulir Login -->
+        <section class="lg:col-span-6 bg-white p-7 sm:p-10 flex flex-col justify-center">
+            <div class="max-w-md w-full mx-auto space-y-6">
+
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Autentikasi Mandiri</span>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase mt-1">Selamat Datang</h2>
+                    <p class="text-xs sm:text-sm text-surface-gray mt-1">Pilih peran dan masukkan akun sekolah Anda untuk diverifikasi oleh server.</p>
+                </div>
+
+                <!-- Pilihan Role (Murid / Guru) -->
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-surface-soft border border-slate-200">
+                    <button type="button" id="role-murid-btn" onclick="selectRole('MURID')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer bg-electric text-white shadow-electric-glow">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Murid</span>
+                    </button>
+                    <button type="button" id="role-guru-btn" onclick="selectRole('GURU')" class="py-2.5 px-3 rounded-xl text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer text-navy hover:bg-white">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Guru</span>
+                    </button>
+                </div>
+
+                <!-- Kotak Pesan Error / Info / Sukses -->
+                <div id="login-alert" class="hidden p-3.5 rounded-2xl text-xs font-bold flex items-start gap-2.5 border" role="alert">
+                    <i id="login-alert-icon" class="fa-solid fa-circle-exclamation mt-0.5 text-sm shrink-0"></i>
+                    <span id="login-alert-text"></span>
+                </div>
+
+                <!-- Form Login -->
+                <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+                    <div>
+                        <label id="label-username" for="username" class="block text-xs font-bold text-navy mb-1.5">NISN / Username Murid</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-gray">
+                                <i class="fa-solid fa-id-card text-sm"></i>
+                            </span>
+                            <input type="text" id="username" name="username" required autocomplete="username" placeholder="Masukkan NISN atau username"
+                                class="w-full pl-10 pr-4 py-3 rounded-xl bg-surface-light border border-slate-200 text-sm font-semibold text-navy placeholder-slate-400 outline-none focus:border-electric focus:ring-2 focus:ring-electric/15 transition-all">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-bold text-navy mb-1.5">Kata Sandi</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-gray">
+                                <i class="fa-solid fa-lock text-sm"></i>
+                            </span>
+                            <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"
+                                class="w-full pl-10 pr-11 py-3 rounded-xl bg-surface-light border border-slate-200 text-sm font-semibold text-navy placeholder-slate-400 outline-none focus:border-electric focus:ring-2 focus:ring-electric/15 transition-all">
+                            <button type="button" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan kata sandi"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-surface-gray hover:text-electric flex items-center justify-center transition-colors cursor-pointer">
+                                <i id="password-eye-icon" class="fa-solid fa-eye text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-xs pt-0.5">
+                        <label class="inline-flex items-center gap-2 text-surface-gray font-medium cursor-pointer select-none">
+                            <input type="checkbox" id="remember-me" class="w-4 h-4 rounded border-slate-300 accent-[#0066FF] cursor-pointer">
+                            <span>Ingat username saya</span>
+                        </label>
+                        <button type="button" onclick="showForgotHelp()" class="font-bold text-electric hover:text-action transition-colors cursor-pointer">
+                            Lupa sandi?
+                        </button>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn-energetic w-full py-3.5 px-6 rounded-xl text-white font-display font-extrabold uppercase text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer mt-2">
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                        <span>Masuk ke ePJOK SMK</span>
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-center text-surface-gray pt-2 border-t border-slate-100">
+                    © 2026 <strong class="text-navy">ePJOK SMK</strong>
+                </p>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <!-- ==================== WRAPPER WEBAPP ASLI ePJOK-SMK ==================== -->
+    <div id="app-shell" class="hidden overflow-x-clip">
+
+    <!-- ==================== MOBILE TOP HEADER ==================== -->
+    <header class="lg:hidden sticky top-0 z-40 bg-navy-dark text-white px-4 py-3 flex items-center justify-between shadow-lg border-b border-electric/25">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric to-neon flex items-center justify-center shadow-electric-glow shrink-0">
+                <i class="fa-solid fa-bolt text-navy-dark text-lg"></i>
+            </div>
+            <div class="min-w-0">
+                <h1 class="font-display font-black text-lg tracking-tight leading-none uppercase truncate">ePJOK <span class="text-neon">SMK</span></h1>
+                <p class="text-[10px] text-blue-200 font-semibold tracking-wider uppercase truncate">Digital Sport Platform</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="toggleDarkMode()" aria-label="Mode Gelap atau Terang" title="Mode Gelap / Terang" class="p-2.5 rounded-xl bg-navy-light text-blue-100 hover:text-white hover:bg-electric transition-colors cursor-pointer">
+                <i id="theme-icon-mobile" class="fa-solid fa-moon text-sm"></i>
+            </button>
+            <button type="button" onclick="handleLogout()" aria-label="Logout" title="Logout" class="p-2.5 rounded-xl bg-action/20 text-action hover:text-white hover:bg-action transition-colors cursor-pointer">
+                <i class="fa-solid fa-right-from-bracket text-sm"></i>
+            </button>
+            <button id="mobile-menu-btn" aria-label="Buka Menu" class="p-2.5 rounded-xl bg-navy-light text-blue-100 hover:text-white hover:bg-electric transition-colors cursor-pointer">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MOBILE DRAWER OVERLAY ==================== -->
+    <div id="mobile-drawer-overlay" class="fixed inset-0 bg-navy-dark/75 backdrop-blur-sm z-50 hidden lg:hidden transition-opacity"></div>
+
+    <!-- ==================== APP WRAPPER ==================== -->
+    <div class="min-h-screen flex flex-col lg:flex-row max-w-full">
+
+        <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+        <aside id="sidebar" class="sidebar-transition athletic-sidebar fixed lg:sticky top-0 left-0 z-50 h-screen w-72 text-white flex flex-col justify-between border-r border-electric/20 -translate-x-full lg:translate-x-0 shrink-0 shadow-2xl">
+            <div class="flex-1 flex flex-col min-h-0">
+                <div class="p-5 flex items-center justify-between border-b border-white/10 shrink-0">
+                    <a href="#" onclick="event.preventDefault(); navigateTo('beranda')" class="flex items-center gap-3 overflow-hidden">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric via-blue-500 to-neon flex items-center justify-center shrink-0 shadow-electric-glow">
+                            <i class="fa-solid fa-person-running text-white text-xl"></i>
+                        </div>
+                        <div class="sidebar-text transition-opacity duration-200">
+                            <span class="font-display font-black text-xl tracking-tight block leading-none uppercase">ePJOK <span class="text-neon">SMK</span></span>
+                            <span class="text-[11px] text-blue-200/80 font-semibold tracking-wide">Sport & Health Tech</span>
+                        </div>
+                    </a>
+
+                    <button id="sidebar-collapse-btn" title="Perkecil Sidebar" class="hidden lg:flex w-8 h-8 rounded-lg bg-navy-light hover:bg-electric text-blue-200 hover:text-white items-center justify-center transition-colors cursor-pointer">
+                        <i id="collapse-icon" class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+
+                    <button id="mobile-close-btn" class="lg:hidden w-8 h-8 rounded-lg bg-navy-light text-blue-200 hover:text-white hover:bg-action flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <nav class="flex-1 px-3 py-3 space-y-1 overflow-y-auto no-scrollbar" aria-label="Navigasi Utama">
+                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-blue-300/60 mb-1.5 sidebar-text">Menu Utama</p>
+
+                    <button onclick="navigateTo('olahraga-permainan')" data-nav="olahraga-permainan" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-futbol w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Olahraga Permainan</span>
+                    </button>
+
+                    <button onclick="navigateTo('olahraga-beladiri')" data-nav="olahraga-beladiri" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-hand-fist w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Olahraga Beladiri</span>
+                    </button>
+
+                    <button onclick="navigateTo('aktivitas-atletik')" data-nav="aktivitas-atletik" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-person-running w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Aktivitas Atletik</span>
+                    </button>
+
+                    <button onclick="navigateTo('aktivitas-senam')" data-nav="aktivitas-senam" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-child-reaching w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Aktivitas Senam</span>
+                    </button>
+
+                    <button onclick="navigateTo('aktivitas-gerak-berirama')" data-nav="aktivitas-gerak-berirama" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-music w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Aktivitas Gerak Berirama</span>
+                    </button>
+
+                    <button onclick="navigateTo('aktivitas-akuatik')" data-nav="aktivitas-akuatik" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-person-swimming w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Aktivitas Akuatik</span>
+                    </button>
+
+                    <button onclick="navigateTo('aktivitas-kebugaran-jasmani')" data-nav="aktivitas-kebugaran-jasmani" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-dumbbell w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Aktivitas Kebugaran Jasmani</span>
+                    </button>
+
+                    <button onclick="navigateTo('budaya-hidup-sehat')" data-nav="budaya-hidup-sehat" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                        <i class="fa-solid fa-heart-pulse w-5 text-center text-sm"></i>
+                        <span class="sidebar-text whitespace-nowrap truncate">Budaya Hidup Sehat</span>
+                    </button>
+
+                    <div class="pt-3 mt-2 border-t border-white/10">
+                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-widest text-blue-300/60 mb-1.5 sidebar-text">Menu Tambahan</p>
+
+                        <button onclick="navigateTo('lkpd')" data-nav="lkpd" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all mb-1 cursor-pointer">
+                            <i class="fa-solid fa-file-lines w-5 text-center text-sm"></i>
+                            <span class="sidebar-text whitespace-nowrap truncate">LKPD</span>
+                        </button>
+
+                        <button onclick="navigateTo('asesmen')" data-nav="asesmen" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all mb-1 cursor-pointer">
+                            <i class="fa-solid fa-list-check w-5 text-center text-sm"></i>
+                            <span class="sidebar-text whitespace-nowrap truncate">Asesmen</span>
+                        </button>
+
+                        <div id="pengaturan-menu-wrapper" class="hidden">
+                            <button onclick="togglePengaturanSubmenu()" data-nav="pengaturan" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <i class="fa-solid fa-gear w-5 text-center text-sm"></i>
+                                    <span class="sidebar-text whitespace-nowrap truncate">Pengaturan</span>
+                                </div>
+                                <i id="pengaturan-chevron" class="fa-solid fa-chevron-down text-[10px] sidebar-text transition-transform duration-200"></i>
+                            </button>
+
+                            <div id="pengaturan-submenu" class="hidden pl-7 pr-2 pt-1 space-y-1 sidebar-text">
+                                <button onclick="navigateTo('atur-tp')" data-nav="atur-tp" class="sub-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                    <i class="fa-solid fa-bullseye w-4 text-center text-[11px]"></i>
+                                    <span class="truncate">Atur Tujuan Pembelajaran</span>
+                                </button>
+                                <button onclick="navigateTo('atur-bahan-ajar')" data-nav="atur-bahan-ajar" class="sub-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                    <i class="fa-solid fa-book-medical w-4 text-center text-[11px]"></i>
+                                    <span class="truncate">Atur Bahan Ajar</span>
+                                </button>
+                                <button onclick="navigateTo('atur-lkpd')" data-nav="atur-lkpd" class="sub-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                    <i class="fa-solid fa-file-pen w-4 text-center text-[11px]"></i>
+                                    <span class="truncate">Atur LKPD</span>
+                                </button>
+                                <button onclick="navigateTo('atur-asesmen')" data-nav="atur-asesmen" class="sub-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                    <i class="fa-solid fa-sliders w-4 text-center text-[11px]"></i>
+                                    <span class="truncate">Atur Asesmen</span>
+                                </button>
+                                <button onclick="navigateTo('atur-banner')" data-nav="atur-banner" class="sub-nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:bg-white/10 hover:text-white transition-all cursor-pointer">
+                                    <i class="fa-solid fa-panorama w-4 text-center text-[11px]"></i>
+                                    <span class="truncate">Atur Banner Materi</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Profil Dinamis Pengguna (Diisi dari Backend) -->
+            <div class="p-4 border-t border-white/10 shrink-0 sidebar-text">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-3.5 border border-electric/30 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-electric to-neon p-0.5 shrink-0 shadow-neon-glow">
+                        <div id="sidebar-user-initials" class="w-full h-full bg-navy-dark rounded-full flex items-center justify-center font-display font-black text-sm text-white">--</div>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <p id="sidebar-user-name" class="text-sm font-bold text-white truncate">Memuat Profil...</p>
+                        <p id="sidebar-user-meta" class="text-xs text-blue-200/75 truncate">Menunggu sesi server</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-neon/15 border border-neon/40 text-neon text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-neon neon-dot"></span>
+                        Aktif
+                    </span>
+                </div>
+                <button type="button" onclick="handleLogout()" class="mt-2.5 w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-action text-blue-100 hover:text-white border border-white/10 hover:border-action text-xs font-extrabold uppercase tracking-wide flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT AREA ==================== -->
+        <main class="flex-1 min-w-0 overflow-x-clip pb-10">
+            <div class="hidden lg:flex sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-8 py-4 items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-surface-gray">
+                        <span class="font-display font-extrabold text-navy uppercase">ePJOK SMK</span>
+                        <i class="fa-solid fa-chevron-right text-[10px] text-electric"></i>
+                        <span id="breadcrumb-current" class="text-electric font-bold">Beranda Utama</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang" aria-label="Ganti Mode Gelap / Terang" class="w-9 h-9 rounded-xl bg-surface-soft hover:bg-electric text-navy hover:text-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+                        <i id="theme-icon-desktop" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <span id="active-role-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-electric-light border border-electric/25 text-electric text-xs font-extrabold uppercase tracking-wider">
+                        <i class="fa-solid fa-user-shield text-[11px]"></i>
+                        <span>Terverifikasi</span>
+                    </span>
+                    <button type="button" onclick="handleLogout()" title="Keluar dari akun" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-action-light hover:bg-action text-action hover:text-white border border-action/25 text-xs font-extrabold uppercase tracking-wide transition-colors cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="app-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8"></div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL DETAIL MATERI & VIDEO ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-dark/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-electric/20 fade-in-up">
+            <div class="sticky top-0 z-10 athletic-banner text-white px-6 py-4 flex items-center justify-between border-b border-electric/30">
+                <div class="flex items-center gap-3">
+                    <span id="modal-badge" class="px-3 py-1 rounded-full bg-neon text-navy-dark text-xs font-extrabold uppercase tracking-wider">Lingkup Materi</span>
+                    <span id="modal-duration" class="text-xs text-blue-100 font-semibold"><i class="fa-regular fa-clock mr-1 text-neon"></i> 2 JP (90 Menit)</span>
+                </div>
+                <button onclick="closeModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-action text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 sm:p-8"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-6 right-4 lg:right-8 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC & DATA ==================== -->
+    <script>
+        // 1. DATA LINGKUP MATERI PJOK SMK (8 Lingkup Menu Utama)
+        const materiData = [
+            {
+                id: 'olahraga-permainan',
+                kategori: 'Olahraga Permainan',
+                judul: 'Olahraga Permainan (Bola Besar & Bola Kecil)',
+                deskripsi: 'Penguasaan teknik dasar passing, kontrol, smash, strategi kerja sama tim (teamwork), dan komunikasi efektif dalam futsal, voli, serta bulutangkis.',
+                durasi: '4 JP • Kelas X - XI',
+                icon: 'fa-futbol',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><circle cx="48" cy="40" r="16" fill="#0A1128"/><path d="M48 24 L54 33 L48 41 L42 33 Z" fill="#00E676"/><path d="M72 30 Q88 22 96 36" stroke="#0066FF" stroke-width="3" stroke-dasharray="4 4" fill="none"/><circle cx="96" cy="42" r="5" fill="#FF5722"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan variasi umpan (passing) dan kontrol bola dalam permainan futsal dan sepak bola.',
+                    'Menerapkan teknik servis dan passing bawah/atas bola voli secara akurat.',
+                    'Membangun kepemimpinan, sportivitas, dan koordinasi tim layaknya tim proyek industri.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Olahraga Permainan</strong> melatih pengambilan keputusan cepat (<em>decision making</em>) di bawah tekanan serta komunikasi antaranggota tim.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Permainan Bola Besar:</strong> Teknik dasar futsal, bola basket, dan bola voli untuk kelincahan dan koordinasi mata-tangan-kaki.</li><li><strong>Permainan Bola Kecil:</strong> Bulutangkis dan tenis meja untuk melatih kecepatan refleks dan ketepatan fokus.</li></ul>`,
+                langkahPraktik: [
+                    'Latihan passing berpasangan jarak 5 meter selama 10 menit (kaki kanan & kiri).',
+                    'Drill passing bawah bola voli ke dinding secara beruntun minimal 20 kali tanpa jatuh.',
+                    'Simulasi pertandingan mini dengan fokus pada komunikasi dan sportivitas.'
+                ],
+                subLingkup: [
+                    { id: 'sub-1', judul: 'Permainan Bola Besar (Futsal & Bola Voli)', deskripsi: 'Teknik passing, kontrol bola, servis, dan kerja sama tim di lapangan.' },
+                    { id: 'sub-2', judul: 'Permainan Bola Kecil (Bulutangkis)', deskripsi: 'Teknik pegangan raket, servis, footwork, dan pukulan smash.' }
+                ],
+                videoJudul: 'Teknik Dasar Olahraga Permainan Bola Besar & Kecil SMK',
+                videoDurasi: '11:20'
+            },
+            {
+                id: 'olahraga-beladiri',
+                kategori: 'Olahraga Beladiri',
+                judul: 'Olahraga Beladiri (Pencak Silat & Bela Diri Praktis)',
+                deskripsi: 'Penguatan kuda-kuda, pola langkah, tangkisan, elakan, serta pembentukan disiplin diri, fokus mental, dan pengendalian emosi.',
+                durasi: '3 JP • Kelas X - XI',
+                icon: 'fa-hand-fist',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><circle cx="52" cy="28" r="8" fill="#0A1128"/><path d="M40 56 L52 40 L66 56" stroke="#0066FF" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M36 42 L68 36" stroke="#FF5722" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="34" r="4" fill="#00E676"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan sikap pasang, kuda-kuda, dan pola langkah dasar pencak silat.',
+                    'Menerapkan teknik belaan (tangkisan dan elakan) dengan keseimbangan yang kokoh.',
+                    'Menanamkan nilai sportivitas, pengendalian diri, dan rasa percaya diri.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Olahraga Beladiri</strong> membentuk ketangguhan fisik sekaligus ketenangan mental untuk keselamatan diri dan etos disiplin kerja.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Kuda-kuda & Pola Langkah:</strong> Fondasi keseimbangan tubuh saat bertahan maupun berpindah arah.</li><li><strong>Teknik Belaan & Serangan:</strong> Tangkisan luar/dalam, elakan bawah, pukulan lurus, dan tendangan sabit.</li></ul>`,
+                langkahPraktik: [
+                    'Sikap hormat dan salam perguruan sebagai pembuka latihan.',
+                    'Latihan kuda-kuda tengah tahan selama 30 detik (3 repetisi).',
+                    'Kombinasi langkah segitiga diikuti tangkisan luar dan pukulan lurus.'
+                ],
+                subLingkup: [
+                    { id: 'sub-bs-1', judul: 'Sikap Kuda-Kuda & Pola Langkah', deskripsi: 'Kuda-kuda depan, tengah, belakang, dan pola langkah segitiga.' },
+                    { id: 'sub-bs-2', judul: 'Teknik Serangan & Belaan', deskripsi: 'Pukulan lurus, tendangan sabit, serta tangkisan luar dan dalam.' }
+                ],
+                videoJudul: 'Jurus Dasar Kuda-Kuda, Pola Langkah & Tangkisan Silat',
+                videoDurasi: '09:50'
+            },
+            {
+                id: 'aktivitas-atletik',
+                kategori: 'Aktivitas Atletik',
+                judul: 'Aktivitas Atletik (Lari Sprint, Estafet & Lompat Jauh)',
+                deskripsi: 'Pengembangan kecepatan akselerasi, daya ledak otot tungkai, teknik start jongkok, pergantian tongkat estafet, dan pendaratan aman.',
+                durasi: '3 JP • Kelas X - XI',
+                icon: 'fa-person-running',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><line x1="20" y1="56" x2="100" y2="56" stroke="#00E676" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="27" r="7" fill="#0A1128"/><path d="M46 54 L60 40 L76 48" stroke="#0066FF" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M24 34 L38 34 M28 41 L40 41" stroke="#FF5722" stroke-width="3" stroke-linecap="round"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan aba-aba dan posisi start jongkok pada lari jarak pendek.',
+                    'Menerapkan teknik pergantian tongkat estafet (visual dan non-visual).',
+                    'Melakukan rangkaian awalan, tolakan, melayang, dan mendarat pada lompat jauh.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Aktivitas Atletik</strong> merupakan induk dari seluruh cabang olahraga yang melatih kecepatan, kekuatan eksplosif, dan kelincahan.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Lari Jarak Pendek & Estafet:</strong> Fokus pada reaksi start, kecondongan badan, dan koordinasi serah-terima tongkat.</li><li><strong>Lompat Jauh:</strong> Mengoptimalkan kecepatan lari awalan untuk menghasilkan tolakan maksimal di papan tumpu.</li></ul>`,
+                langkahPraktik: [
+                    'Latihan reaksi start dari posisi jongkok sebanyak 5 kali pengulangan.',
+                    'Lari akselerasi jarak 30 meter dengan fokus ayunan tangan siku 90 derajat.',
+                    'Latihan tolakan satu kaki dan pendaratan mengeper dengan kedua kaki.'
+                ],
+                subLingkup: [
+                    { id: 'sub-at-1', judul: 'Lari Jarak Pendek (Sprint) & Estafet', deskripsi: 'Teknik start jongkok, akselerasi, dan pergantian tongkat estafet.' },
+                    { id: 'sub-at-2', judul: 'Lompat Jauh Gaya Jongkok', deskripsi: 'Fase awalan, tolakan papan tumpu, melayang, dan mendarat.' }
+                ],
+                videoJudul: 'Panduan Start Jongkok, Estafet & Lompat Jauh SMK',
+                videoDurasi: '07:15'
+            },
+            {
+                id: 'aktivitas-senam',
+                kategori: 'Aktivitas Senam',
+                judul: 'Aktivitas Senam Lantai & Ketangkasan',
+                deskripsi: 'Latihan keseimbangan statis dan dinamis, kelentukan tulang belakang, guling depan, guling belakang, serta sikap lilin.',
+                durasi: '3 JP • Kelas X - XI',
+                icon: 'fa-child-reaching',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><rect x="24" y="53" width="72" height="6" rx="3" fill="#0A1128"/><circle cx="60" cy="34" r="12" stroke="#0066FF" stroke-width="4" fill="none"/><circle cx="60" cy="34" r="4" fill="#00E676"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan gerak guling depan dan guling belakang dengan prosedur keselamatan matras.',
+                    'Menjaga stabilitas tubuh pada sikap lilin dan keseimbangan satu kaki.',
+                    'Meningkatkan kelentukan sendi bahu, pinggang, dan punggung.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Aktivitas Senam</strong> melatih kontrol tubuh penuh, keberanian terukur, dan kelentukan otot untuk mencegah cedera punggung.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Guling Depan & Belakang:</strong> Tumpuan berada pada tengkuk dan punggung bagian atas (bukan ubun-ubun kepala).</li><li><strong>Sikap Lilin:</strong> Menguatkan otot perut dan punggung bawah dengan posisi tungkai lurus vertikal.</li></ul>`,
+                langkahPraktik: [
+                    'Peregangan otot leher, bahu, dan punggung di atas matras selama 5 menit.',
+                    'Latihan guling depan diawali sikap jongkok, dagu menempel dada.',
+                    'Latihan sikap lilin dengan kedua tangan menopang pinggang selama 15 detik.'
+                ],
+                subLingkup: [
+                    { id: 'sub-sn-1', judul: 'Guling Depan & Guling Belakang', deskripsi: 'Teknik bertumpu pada tengkuk dengan prosedur keselamatan matras.' },
+                    { id: 'sub-sn-2', judul: 'Keseimbangan & Sikap Lilin', deskripsi: 'Penguatan otot inti dan kontrol keseimbangan tubuh.' }
+                ],
+                videoJudul: 'Teknik Aman Senam Lantai: Guling Depan & Sikap Lilin',
+                videoDurasi: '10:05'
+            },
+            {
+                id: 'aktivitas-gerak-berirama',
+                kategori: 'Aktivitas Gerak Berirama',
+                judul: 'Aktivitas Gerak Berirama (Senam Aerobik & Kreasi)',
+                deskripsi: 'Sinkronisasi langkah kaki dan ayunan lengan mengikuti ketukan irama musik untuk daya tahan jantung, koordinasi, dan kebugaran.',
+                durasi: '3 JP • Kelas X - XI',
+                icon: 'fa-music',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><circle cx="48" cy="30" r="7" fill="#0A1128"/><path d="M36 38 L48 42 L60 32" stroke="#0066FF" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M78 26 L78 46 M78 26 L90 23 L90 43" stroke="#0A1128" stroke-width="3" fill="none"/><circle cx="75" cy="46" r="4" fill="#FF5722"/><circle cx="87" cy="43" r="4" fill="#00E676"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan variasi langkah dasar aerobik (marching, V-step, grapevine).',
+                    'Mengombinasikan ayunan lengan dengan langkah kaki secara ritmis dan energik.',
+                    'Menyusun rangkaian gerak berirama berkelompok secara kreatif.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Aktivitas Gerak Berirama</strong> mengasah keluwesan gerak, daya tahan kardiorespirasi, serta kekompakan ritme dalam tim.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Pemanasan & Inti Ritmik:</strong> Latihan low-impact hingga moderate-impact mengikuti tempo musik.</li><li><strong>Kreativitas Koreografi:</strong> Pembagian formasi dan transisi gerakan yang harmonis.</li></ul>`,
+                langkahPraktik: [
+                    'Pemanasan ritmik 8x4 hitungan mengikuti ketukan musik 120 BPM.',
+                    'Rangkaian kombinasi V-step dan bicep curl sebanyak 4 set.',
+                    'Pendinginan (cooling down) dengan teknik pernapasan dalam.'
+                ],
+                subLingkup: [
+                    { id: 'sub-gb-1', judul: 'Langkah Dasar Aerobik (Basic Steps)', deskripsi: 'Marching, V-step, grapevine, dan single/double step.' },
+                    { id: 'sub-gb-2', judul: 'Variasi Ayunan Lengan & Kreasi Kelompok', deskripsi: 'Sinkronisasi gerak tangan-kaki mengikuti irama musik.' }
+                ],
+                videoJudul: 'Koreografi Senam Bugar Pelajar SMK & Langkah Dasar Ritmik',
+                videoDurasi: '09:30'
+            },
+            {
+                id: 'aktivitas-akuatik',
+                kategori: 'Aktivitas Akuatik',
+                judul: 'Aktivitas Akuatik (Renang Gaya Bebas & Keselamatan Air)',
+                deskripsi: 'Pengenalan air, teknik meluncur streamline, koordinasi pernapasan dan kayuhan renang gaya bebas, serta penyelamatan diri di air.',
+                durasi: '3 JP • Kelas X - XI',
+                icon: 'fa-person-swimming',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><path d="M22 48 Q35 42 48 48 T74 48 T98 48" stroke="#0066FF" stroke-width="3" fill="none"/><path d="M22 56 Q35 50 48 56 T74 56 T98 56" stroke="#00E676" stroke-width="3" fill="none"/><circle cx="72" cy="34" r="6" fill="#0A1128"/><path d="M44 38 L66 36" stroke="#FF5722" stroke-width="4" stroke-linecap="round"/></svg>`,
+                tujuan: [
+                    'Mempraktikkan teknik meluncur (streamline) dan pengambilan napas di air.',
+                    'Melakukan koordinasi gerakan lengan, tungkai, dan napas renang gaya bebas.',
+                    'Memahami prosedur keselamatan dan pertolongan darurat di lingkungan perairan.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Aktivitas Akuatik</strong> merupakan kecakapan hidup (<em>life skill</em>) penting untuk keselamatan di air sekaligus melatih kapasitas paru-paru tanpa beban berlebih pada sendi.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Teknik Meluncur & Pernapasan:</strong> Mengurangi hambatan air dan mengatur ritme buang napas di dalam air.</li><li><strong>Keselamatan Air:</strong> Mengenal kedalaman kolam, pemanasan wajib, dan teknik pertolongan menggunakan alat bantu.</li></ul>`,
+                langkahPraktik: [
+                    'Latihan pernapasan ritmik (menghirup udara di permukaan, membuang di dalam air) 15 kali.',
+                    'Latihan meluncur dari dinding kolam sejauh 5 meter dengan posisi streamline.',
+                    'Koordinasi gerakan kaki dan tangan renang gaya bebas jarak 15 meter.'
+                ],
+                subLingkup: [
+                    { id: 'sub-ak-1', judul: 'Pengenalan Air, Meluncur & Pernapasan', deskripsi: 'Adaptasi air, posisi tubuh streamline, dan ritme napas.' },
+                    { id: 'sub-ak-2', judul: 'Renang Gaya Bebas & Keselamatan Air', deskripsi: 'Koordinasi lengan-tungkai serta etika keselamatan di kolam.' }
+                ],
+                videoJudul: 'Teknik Meluncur, Gaya Bebas & Keselamatan Aktivitas Air',
+                videoDurasi: '10:40'
+            },
+            {
+                id: 'aktivitas-kebugaran-jasmani',
+                kategori: 'Aktivitas Kebugaran Jasmani',
+                judul: 'Aktivitas Kebugaran Jasmani & Ergonomi Kerja SMK',
+                deskripsi: 'Program latihan kekuatan otot inti, daya tahan kardiorespirasi, kelentukan, serta postur kerja aman di bengkel dan laboratorium.',
+                durasi: '4 JP • Kelas X - XII',
+                icon: 'fa-dumbbell',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><rect x="30" y="37" width="60" height="6" rx="3" fill="#0A1128"/><rect x="24" y="26" width="10" height="28" rx="4" fill="#0066FF"/><rect x="86" y="26" width="10" height="28" rx="4" fill="#0066FF"/><circle cx="60" cy="40" r="5" fill="#00E676"/></svg>`,
+                tujuan: [
+                    'Menerapkan prinsip latihan kekuatan, daya tahan otot, dan kardiorespirasi (circuit training).',
+                    'Mempraktikkan postur kerja ergonomis saat duduk, berdiri lama, dan mengangkat beban di bengkel.',
+                    'Menganalisis tingkat kebugaran jasmani melalui perhitungan IMT dan zona denyut nadi latihan.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Kebugaran Jasmani & Ergonomi Kerja</strong> membekali siswa SMK dengan stamina prima dan kebiasaan postur aman untuk mencegah cedera kerja.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Circuit Training:</strong> Latihan berpos (Plank, Squat, Push-Up, Jumping Jack) untuk daya tahan otot dan jantung.</li><li><strong>Ergonomi Bengkel:</strong> Tekuk lutut dan jaga punggung tetap tegak saat mengangkat beban berat.</li></ul>`,
+                langkahPraktik: [
+                    'Hitung IMT dan target denyut nadi latihan (60–80% dari Nadi Maksimal).',
+                    'Lakukan 4 pos circuit training masing-masing 30–45 detik dengan istirahat 15 detik.',
+                    'Simulasikan teknik mengangkat beban yang benar dari lantai dengan lutut ditekuk.'
+                ],
+                subLingkup: [
+                    { id: 'sub-kj-1', judul: 'Circuit Training & Daya Tahan Otot', deskripsi: 'Latihan kekuatan otot inti, tungkai, dan kardiorespirasi.' },
+                    { id: 'sub-kj-2', judul: 'Ergonomi Kerja Bengkel & Lab SMK', deskripsi: 'Postur aman saat duduk, berdiri lama, dan mengangkat beban.' }
+                ],
+                videoJudul: 'Circuit Training & Ergonomi Kerja Praktik SMK',
+                videoDurasi: '12:10'
+            },
+            {
+                id: 'budaya-hidup-sehat',
+                kategori: 'Budaya Hidup Sehat',
+                judul: 'Budaya Hidup Sehat, Gizi Seimbang & K3 Olahraga',
+                deskripsi: 'Pola makan bergizi seimbang, manajemen istirahat, hidrasi saat praktik kejuruan, serta pertolongan pertama cedera olahraga (metode RICE).',
+                durasi: '2 JP • Kelas X - XII',
+                icon: 'fa-heart-pulse',
+                svgIllustration: `<svg viewBox="0 0 120 80" class="w-full h-24"><rect x="10" y="15" width="100" height="50" rx="14" fill="#EBF3FF"/><path d="M26 42 L44 42 L51 28 L59 54 L67 36 L74 42 L94 42" stroke="#0066FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="51" cy="28" r="3" fill="#00E676"/><circle cx="59" cy="54" r="3" fill="#FF5722"/></svg>`,
+                tujuan: [
+                    'Menerapkan prinsip gizi seimbang dan kecukupan hidrasi bagi pelajar SMK.',
+                    'Mempraktikkan langkah pertolongan pertama cedera ringan menggunakan metode RICE.',
+                    'Membangun kebiasaan tidur cukup dan manajemen stres positif.'
+                ],
+                ringkasanMateri: `<p class="mb-3"><strong>Budaya Hidup Sehat</strong> adalah fondasi produktivitas belajar dan kesiapan kerja di dunia industri.</p><ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700"><li><strong>Metode RICE:</strong> <em>Rest</em> (istirahat), <em>Ice</em> (kompres es), <em>Compression</em> (balut tekan), <em>Elevation</em> (tinggikan bagian cedera).</li><li><strong>Gizi & Hidrasi:</strong> Konsumsi karbohidrat kompleks, protein, sayur, buah, serta minimal 2 liter air per hari.</li></ul>`,
+                langkahPraktik: [
+                    'Susun jadwal menu gizi seimbang untuk 1 hari praktik kejuruan.',
+                    'Simulasikan penanganan cedera keseleo pergelangan kaki menggunakan prinsip RICE.',
+                    'Catat jam tidur dan asupan air minum selama 3 hari berturut-turut.'
+                ],
+                subLingkup: [
+                    { id: 'sub-bs-k3-1', judul: 'Gizi Seimbang, Hidrasi & Istirahat', deskripsi: 'Kebutuhan nutrisi dan cairan untuk menunjang aktivitas fisik SMK.' },
+                    { id: 'sub-bs-k3-2', judul: 'Pertolongan Pertama Cedera (Metode RICE)', deskripsi: 'Prosedur K3 olahraga dan penanganan cedera ringan di lapangan.' }
+                ],
+                videoJudul: 'Panduan Gizi Seimbang Pelajar & Penanganan Cedera RICE',
+                videoDurasi: '08:45'
+            }
+        ];
+
+        // VIEW DETAIL LINGKUP MATERI UTAMA
+        function renderLingkupDetailPage(materiId) {
+            const item = materiData.find(m => m.id === materiId);
+            if (!item) return renderBerandaView();
+            const subList = item.subLingkup || [];
+
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div>
+                        <button onclick="navigateTo('beranda')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-electric text-navy hover:text-white border border-slate-200 hover:border-electric text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Kembali ke Beranda</span>
+                        </button>
+                    </div>
+
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-electric/30">
+                        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-neon/15 blur-3xl pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="max-w-2xl">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider mb-3">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                    <span>${escapeHtmlAttr(item.kategori)} • ${escapeHtmlAttr(item.durasi)}</span>
+                                </div>
+                                <h1 class="font-display font-black text-2xl sm:text-3xl leading-tight uppercase">${escapeHtmlAttr(item.judul)}</h1>
+                                <p class="text-blue-100/85 text-sm sm:text-base mt-2 leading-relaxed">${escapeHtmlAttr(item.deskripsi)}</p>
+                            </div>
+                            <div class="w-full sm:w-52 bg-white rounded-2xl p-3 shrink-0 shadow-xl border-2 border-electric/30">
+                                ${item.svgIllustration}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="font-display font-black text-xl text-navy uppercase">Daftar Sub Lingkup Materi (${subList.length})</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            ${subList.map((sub, idx) => `
+                                <article onclick="openSubLingkupPage('${item.id}', ${idx})" class="sport-card group bg-white rounded-3xl border border-slate-200/90 hover:border-electric hover:shadow-card-hover shadow-soft p-6 flex flex-col justify-between cursor-pointer">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-3">
+                                            <span class="px-3 py-1 rounded-xl bg-electric-light text-electric font-display font-extrabold text-xs uppercase">Sub Lingkup ${idx + 1}</span>
+                                            <span class="w-8 h-8 rounded-lg bg-surface-light group-hover:bg-electric text-slate-400 group-hover:text-white flex items-center justify-center transition-colors">
+                                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                                            </span>
+                                        </div>
+                                        <h3 class="font-display font-extrabold text-lg text-navy group-hover:text-electric transition-colors">${escapeHtmlAttr(sub.judul)}</h3>
+                                        <p class="text-sm text-surface-gray mt-2 leading-relaxed">${escapeHtmlAttr(sub.deskripsi)}</p>
+                                    </div>
+                                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                                        <span class="text-xs font-semibold text-surface-gray"><i class="fa-solid fa-book-open text-electric mr-1"></i> Materi, Video & Evaluasi</span>
+                                        <span class="text-xs font-extrabold text-electric group-hover:text-action">Buka Materi →</span>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openSubLingkupPage(materiId, subIndex) {
+            state.currentSubLingkup = { materiId, subIndex };
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderPage();
+        }
+
+        function backToLingkupPage(materiId) {
+            state.currentSubLingkup = null;
+            navigateTo(materiId);
+        }
+
+        function formatFileSize(bytes) {
+            if (!bytes || bytes === 0) return '';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function renderSubLingkupDetailPage(materiId, subIndex) {
+            const item = materiData.find(m => m.id === materiId);
+            if (!item || !item.subLingkup || !item.subLingkup[subIndex]) {
+                state.currentSubLingkup = null;
+                return renderLingkupDetailPage(materiId);
+            }
+
+            const sub = item.subLingkup[subIndex];
+            const tujuanList = sub.tujuan || item.tujuan || [];
+            const ringkasan = sub.ringkasanMateri || item.ringkasanMateri || `<p>${sub.deskripsi}</p>`;
+            const langkahList = sub.langkahPraktik || item.langkahPraktik || [];
+            const fileBahanAjar = sub.fileBahanAjar || null;
+            const videoLink = sub.videoLink || '';
+
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div>
+                        <button onclick="backToLingkupPage('${item.id}')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-electric text-navy hover:text-white border border-slate-200 hover:border-electric text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Kembali ke ${escapeHtmlAttr(item.kategori)}</span>
+                        </button>
+                    </div>
+
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-electric/30">
+                        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-neon/15 blur-3xl pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="max-w-2xl">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider mb-3">
+                                    <i class="fa-solid ${item.icon}"></i>
+                                    <span>${escapeHtmlAttr(item.kategori)} • Sub Lingkup ${subIndex + 1}</span>
+                                </div>
+                                <h1 class="font-display font-black text-2xl sm:text-3xl leading-tight uppercase">${escapeHtmlAttr(sub.judulMateriAjar || sub.judul)}</h1>
+                                <p class="text-blue-100/85 text-sm sm:text-base mt-2 leading-relaxed">${escapeHtmlAttr(sub.deskripsi)}</p>
+                            </div>
+                            <div class="w-full sm:w-52 bg-white rounded-2xl p-3 shrink-0 shadow-xl border-2 border-electric/30">
+                                ${item.svgIllustration}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft">
+                            <h2 class="font-display font-extrabold text-lg text-navy mb-3 flex items-center gap-2 uppercase">
+                                <i class="fa-solid fa-bullseye text-electric"></i> Tujuan Pembelajaran
+                            </h2>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                ${tujuanList.map(t => `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-neon-dark mt-1 text-xs"></i><span>${escapeHtmlAttr(t)}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft">
+                            <h2 class="font-display font-extrabold text-lg text-navy mb-3 flex items-center gap-2 uppercase">
+                                <i class="fa-solid fa-book-open text-electric"></i> Uraian & Pemahaman Materi
+                            </h2>
+                            <div class="text-sm text-slate-700 leading-relaxed space-y-2">
+                                ${ringkasan}
+                            </div>
+
+                            ${fileBahanAjar ? (() => {
+                                const fileName = fileBahanAjar.name || 'Dokumen Bahan Ajar';
+                                const lowerName = fileName.toLowerCase();
+                                const isPdf = lowerName.endsWith('.pdf') || (fileBahanAjar.type && fileBahanAjar.type === 'application/pdf');
+                                const fileSizeText = fileBahanAjar.size ? formatFileSize(fileBahanAjar.size) : '';
+                                const fileIcon = isPdf ? 'fa-file-pdf text-action' : (lowerName.endsWith('.ppt') || lowerName.endsWith('.pptx') ? 'fa-file-powerpoint text-orange-500' : 'fa-file-word text-electric');
+                                return `
+                                    <div class="mt-5 pt-5 border-t border-slate-100 space-y-3">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                                <div class="w-10 h-10 rounded-xl bg-surface-light border border-slate-200 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid ${fileIcon} text-lg"></i>
+                                                </div>
+                                                <div class="min-w-0">
+                                                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-electric block">File Bahan Ajar Terlampir</span>
+                                                    <p class="text-xs sm:text-sm font-bold text-navy truncate">${escapeHtmlAttr(fileName)}</p>
+                                                    ${fileSizeText ? `<p class="text-[11px] text-surface-gray">${fileSizeText}</p>` : ''}
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-2 shrink-0">
+                                                <a href="${escapeHtmlAttr(fileBahanAjar.url)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-electric-light hover:bg-electric text-electric hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
+                                                    <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+                                                    <span>Buka</span>
+                                                </a>
+                                                <a href="${escapeHtmlAttr(fileBahanAjar.url)}" download="${escapeHtmlAttr(fileName)}" class="btn-energetic inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-extrabold uppercase tracking-wide">
+                                                    <i class="fa-solid fa-download"></i>
+                                                    <span>Download File</span>
+                                                </a>
+                                            </div>
+                                        </div>
+
+                                        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-surface-light">
+                                            ${isPdf ? `
+                                                <div class="bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                                                    <span class="font-bold text-navy flex items-center gap-1.5">
+                                                        <i class="fa-solid fa-file-pdf text-action"></i>
+                                                        <span id="pdf-page-info">Memuat PDF...</span>
+                                                    </span>
+                                                    <div class="flex items-center gap-1.5">
+                                                        <button type="button" onclick="changePdfPage(-1)" id="pdf-prev-btn" class="px-2.5 py-1 rounded-lg bg-surface-light hover:bg-electric text-navy hover:text-white font-bold border border-slate-200 transition-colors cursor-pointer disabled:opacity-40" disabled>
+                                                            <i class="fa-solid fa-chevron-left"></i>
+                                                        </button>
+                                                        <button type="button" onclick="changePdfPage(1)" id="pdf-next-btn" class="px-2.5 py-1 rounded-lg bg-surface-light hover:bg-electric text-navy hover:text-white font-bold border border-slate-200 transition-colors cursor-pointer disabled:opacity-40" disabled>
+                                                            <i class="fa-solid fa-chevron-right"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div id="pdf-preview-container" class="p-3 sm:p-4 bg-slate-100/80 flex justify-center overflow-auto max-h-[540px]">
+                                                    <canvas id="pdf-render-canvas" class="max-w-full h-auto shadow-md rounded-lg bg-white"></canvas>
+                                                </div>
+                                            ` : `
+                                                <div class="p-6 text-center space-y-2">
+                                                    <i class="fa-solid ${fileIcon} text-4xl"></i>
+                                                    <p class="text-xs sm:text-sm font-bold text-navy">${escapeHtmlAttr(fileName)}</p>
+                                                    <p class="text-[11px] text-surface-gray max-w-md mx-auto">Pratinjau langsung di browser tersedia untuk format <strong>PDF</strong>. Untuk dokumen Word/PowerPoint, silakan gunakan tombol <strong>Download File</strong> di atas.</p>
+                                                </div>
+                                            `}
+                                        </div>
+                                    </div>
+                                `;
+                            })() : `
+                                <div class="mt-5 pt-4 border-t border-slate-100">
+                                    <p class="text-xs text-surface-gray italic">
+                                        <i class="fa-solid fa-circle-info text-electric/70 mr-1"></i> Belum ada file bahan ajar yang diunggah pada menu Atur Bahan Ajar.
+                                    </p>
+                                </div>
+                            `}
+
+                            <div class="mt-5 pt-5 border-t border-slate-100">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-surface-light border border-slate-200/80">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-10 h-10 rounded-xl bg-electric-light text-electric flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-circle-play text-lg"></i>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-electric block">Video Pembelajaran</span>
+                                            <p class="text-xs sm:text-sm font-bold text-navy truncate">${videoLink ? 'Tautan Video Materi Tersedia' : 'Video Pembelajaran Belum Ditautkan'}</p>
+                                        </div>
+                                    </div>
+                                    <div class="shrink-0">
+                                        ${videoLink ? `
+                                            <a href="${escapeHtmlAttr(videoLink)}" target="_blank" rel="noopener noreferrer" class="btn-energetic inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs font-extrabold uppercase tracking-wide">
+                                                <i class="fa-solid fa-circle-play"></i>
+                                                <span>Buka Video Pembelajaran</span>
+                                            </a>
+                                        ` : `
+                                            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-soft text-surface-gray text-xs font-bold">
+                                                <i class="fa-regular fa-clock"></i> Menunggu Tautan Guru
+                                            </span>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft">
+                            <h2 class="font-display font-extrabold text-lg text-navy mb-3 flex items-center gap-2 uppercase">
+                                <i class="fa-solid fa-person-running text-action"></i> Langkah Aktivitas Praktik
+                            </h2>
+                            <ol class="space-y-3">
+                                ${langkahList.map((step, i) => `
+                                    <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-surface-light border border-slate-200/80">
+                                        <span class="w-7 h-7 rounded-lg bg-electric text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+                                        <span class="text-sm text-slate-700 leading-relaxed">${escapeHtmlAttr(step)}</span>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </div>
+
+                        ${renderEvaluasiView(sub)}
+                    </div>
+                </div>
+            `;
+        }
+
+        // VIEW 1: BERANDA UTAMA
+        function renderBerandaView() {
+            const filteredMateri = materiData.filter(item => {
+                if (!state.searchQuery) return true;
+                return item.judul.toLowerCase().includes(state.searchQuery) ||
+                       item.deskripsi.toLowerCase().includes(state.searchQuery) ||
+                       item.kategori.toLowerCase().includes(state.searchQuery);
+            });
+
+            return `
+                <div class="fade-in-up space-y-6">
+                    <section class="relative rounded-3xl athletic-banner text-white p-6 sm:p-8 lg:p-10 shadow-xl border border-electric/30">
+                        <div class="absolute inset-0 overflow-hidden rounded-3xl pointer-events-none">
+                            <div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-neon/20 blur-3xl"></div>
+                            <div class="absolute left-1/2 -bottom-20 w-64 h-64 rounded-full bg-electric/35 blur-3xl"></div>
+                            <div class="absolute right-6 bottom-0 opacity-10 hidden md:block">
+                                <i class="fa-solid fa-person-running text-[200px] text-neon"></i>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 max-w-4xl">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neon/15 backdrop-blur-md border border-neon/40 text-xs font-extrabold uppercase tracking-wider text-neon mb-4">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>Kurikulum Merdeka • PJOK SMK</span>
+                            </div>
+
+                            <h1 class="font-energetic font-extrabold leading-snug uppercase mb-4">
+                                <span class="block text-[11px] sm:text-base md:text-lg lg:text-[22px] xl:text-[25px] sm:whitespace-nowrap tracking-normal">Belajar Dengan Aktif - Bergerak Untuk Sehat</span>
+                                <span class="block text-xl sm:text-2xl lg:text-[32px] text-neon mt-1">Siap Menghadapi Dunia Kerja</span>
+                            </h1>
+
+                            <p class="text-blue-100/90 text-sm sm:text-base leading-relaxed mb-7 max-w-2xl">
+                                Platform pembelajaran digital Pendidikan Jasmani, Olahraga, dan Kesehatan yang dirancang khusus untuk membangun fisik prima, ergonomi kerja, dan mental tangguh peserta didik SMK.
+                            </p>
+
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button onclick="navigateTo('olahraga-permainan')" class="btn-energetic px-6 py-3.5 rounded-xl text-white font-display font-extrabold uppercase text-xs sm:text-sm tracking-wide flex items-center gap-2 cursor-pointer">
+                                    <span>Mulai Belajar Sekarang</span>
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button onclick="navigateTo('aktivitas-praktik')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-electric text-white font-bold text-sm border border-white/20 hover:border-electric flex items-center gap-2 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-stopwatch text-neon"></i>
+                                    <span>Aktivitas Praktik</span>
+                                </button>
+
+                                <div class="relative">
+                                    <button type="button" onclick="toggleAnalisisFisikPopover()" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-electric text-white font-bold text-sm border border-white/20 hover:border-electric flex items-center gap-2 transition-all cursor-pointer">
+                                        <i class="fa-solid fa-heart-pulse text-neon"></i>
+                                        <span>Analisis Fisik</span>
+                                    </button>
+
+                                    <div id="analisis-fisik-popover" class="hidden absolute left-0 sm:left-auto sm:right-0 top-14 z-30 w-[calc(100vw-3rem)] sm:w-[390px] bg-white text-navy rounded-3xl p-5 border-2 border-electric/25 shadow-2xl space-y-3 fade-in-up">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div>
+                                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-electric">Analisis Fisik</span>
+                                                <h2 class="font-display font-extrabold text-base text-navy leading-snug uppercase">Kalkulator IMT & Zona Nadi</h2>
+                                            </div>
+                                            <button type="button" onclick="toggleAnalisisFisikPopover()" aria-label="Tutup Analisis Fisik" class="w-8 h-8 rounded-xl bg-surface-soft hover:bg-action text-navy hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                                                <i class="fa-solid fa-xmark text-xs"></i>
+                                            </button>
+                                        </div>
+
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-navy mb-1">Berat (kg)</label>
+                                                <input type="number" id="input-bb" value="60" class="w-full px-2.5 py-2 rounded-xl bg-surface-light border border-slate-200 text-xs sm:text-sm font-bold text-navy outline-none focus:border-electric">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-navy mb-1">Tinggi (cm)</label>
+                                                <input type="number" id="input-tb" value="168" class="w-full px-2.5 py-2 rounded-xl bg-surface-light border border-slate-200 text-xs sm:text-sm font-bold text-navy outline-none focus:border-electric">
+                                            </div>
+                                            <div>
+                                                <label class="block text-[10px] font-bold text-navy mb-1">Usia (th)</label>
+                                                <input type="number" id="input-usia" value="16" class="w-full px-2.5 py-2 rounded-xl bg-surface-light border border-slate-200 text-xs sm:text-sm font-bold text-navy outline-none focus:border-electric">
+                                            </div>
+                                        </div>
+
+                                        <button type="button" onclick="hitungKebugaran()" class="btn-energetic w-full py-2.5 rounded-xl text-white font-display font-extrabold uppercase text-xs tracking-wide cursor-pointer">
+                                            Hitung Status Kebugaran
+                                        </button>
+
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <div class="p-2.5 rounded-2xl bg-surface-light border border-slate-200/80">
+                                                <span class="text-[10px] font-semibold text-surface-gray block">Indeks Massa Tubuh</span>
+                                                <p id="imt-value" class="font-display font-black text-xs sm:text-sm text-navy mt-0.5">21.3 <span class="text-[11px] font-bold text-neon-dark">(Normal)</span></p>
+                                            </div>
+                                            <div class="p-2.5 rounded-2xl bg-surface-light border border-slate-200/80">
+                                                <span class="text-[10px] font-semibold text-surface-gray block">Target Nadi (60-80%)</span>
+                                                <p id="nadi-value" class="font-display font-black text-xs sm:text-sm text-electric mt-0.5">122 - 163 bpm</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Eksplorasi Kompetensi</span>
+                                <h2 class="font-display font-black text-2xl text-navy uppercase mt-0.5">8 Lingkup Materi Utama PJOK SMK</h2>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                            ${filteredMateri.map(item => createMateriCard(item)).join('')}
+                        </div>
+                    </section>
+
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-electric/20 shadow-soft flex flex-col lg:flex-row items-center justify-between gap-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-electric to-neon text-navy-dark flex items-center justify-center text-2xl shrink-0 shadow-electric-glow">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <div>
+                                <span class="px-2.5 py-0.5 rounded-md bg-neon-light border border-neon/40 text-neon-dark text-[11px] font-extrabold uppercase tracking-wider">Tantangan Harian Bengkel & Kelas</span>
+                                <h3 class="font-display font-black text-lg sm:text-xl text-navy uppercase mt-1">Stretching & Plank 45 Detik Sebelum Praktik Kejuruan</h3>
+                                <p class="text-sm text-surface-gray mt-1">Jaga tulang belakang tetap kuat dan cegah pegal saat berdiri lama di laboratorium atau bengkel kerja.</p>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('aktivitas-praktik')" class="btn-energetic w-full lg:w-auto shrink-0 px-6 py-3.5 rounded-xl text-white font-display font-extrabold uppercase text-xs sm:text-sm tracking-wide cursor-pointer">
+                            Mulai Timer Latihan
+                        </button>
+                    </section>
+                </div>
+            `;
+        }
+
+        // VIEW 2: MATERI PJOK
+        function renderMateriView() {
+            const categories = ['Semua', 'Olahraga Permainan', 'Olahraga Beladiri', 'Aktivitas Atletik', 'Aktivitas Senam', 'Aktivitas Gerak Berirama', 'Aktivitas Akuatik', 'Aktivitas Kebugaran Jasmani', 'Budaya Hidup Sehat'];
+            const filtered = materiData.filter(item => {
+                const matchCat = state.selectedCategory === 'Semua' || item.kategori === state.selectedCategory;
+                const matchSearch = item.judul.toLowerCase().includes(state.searchQuery) ||
+                                    item.deskripsi.toLowerCase().includes(state.searchQuery) ||
+                                    item.kategori.toLowerCase().includes(state.searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 border border-electric/30">
+                        <h1 class="font-display font-black text-2xl sm:text-3xl uppercase">Modul & Materi PJOK SMK</h1>
+                        <p class="text-blue-100/85 text-sm sm:text-base mt-1 max-w-2xl">Pilih lingkup materi di bawah ini untuk mempelajari teori, panduan keselamatan, langkah praktik, dan video demonstrasi.</p>
+                    </div>
+
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        ${categories.map(cat => `
+                            <button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${state.selectedCategory === cat ? 'bg-electric text-white shadow-electric-glow' : 'bg-white text-navy hover:bg-electric-light border border-slate-200'}">
+                                ${escapeHtmlAttr(cat)}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    ${filtered.length > 0 ? `
+                        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                            ${filtered.map(item => createMateriCard(item)).join('')}
+                        </div>
+                    ` : `
+                        <div class="bg-white rounded-3xl p-12 text-center border border-slate-200">
+                            <i class="fa-solid fa-magnifying-glass text-4xl text-slate-300 mb-3"></i>
+                            <h3 class="font-display font-extrabold text-lg text-navy uppercase">Materi tidak ditemukan</h3>
+                            <button onclick="resetFilter()" class="btn-energetic mt-4 px-5 py-2.5 rounded-xl text-white text-sm font-bold cursor-pointer">Reset Filter</button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function setCategory(cat) {
+            state.selectedCategory = cat;
+            renderPage();
+        }
+
+        function resetFilter() {
+            state.selectedCategory = 'Semua';
+            state.searchQuery = '';
+            renderPage();
+        }
+
+        // VIEW 3: VIDEO PEMBELAJARAN (Aman bila daftar video belum dimuat dari backend)
+        function renderVideoView() {
+            const list = Array.isArray(window.videoList) ? window.videoList : [];
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 border border-electric/30">
+                        <h1 class="font-display font-black text-2xl sm:text-3xl uppercase">Video Pembelajaran & Tutorial Gerak</h1>
+                        <p class="text-blue-100/85 text-sm sm:text-base mt-1">Daftar video pembelajaran akan dimuat dari konfigurasi bahan ajar/backend.</p>
+                    </div>
+                    ${list.length > 0 ? `
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            ${list.map(vid => `
+                                <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-soft">
+                                    <h3 class="font-display font-extrabold text-base text-navy">${escapeHtmlAttr(vid.judul)}</h3>
+                                    <p class="text-xs text-surface-gray mt-1">${escapeHtmlAttr(vid.kategori || 'PJOK SMK')}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div class="bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-soft space-y-2">
+                            <i class="fa-solid fa-film text-3xl text-slate-300"></i>
+                            <p class="text-sm font-bold text-navy">Belum ada video pembelajaran yang tersedia</p>
+                            <p class="text-xs text-surface-gray">Tautan video dapat dikelola melalui menu <strong>Atur Bahan Ajar</strong> atau sumber backend.</p>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // VIEW 4: AKTIVITAS PRAKTIK
+        function renderPraktikView() {
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Active Lab & Fitness Tracker</span>
+                        <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Aktivitas Praktik & Kebugaran</h1>
+                        <p class="text-sm text-surface-gray mt-1">Gunakan pengatur waktu latihan serta catat aktivitas praktik lapangan Anda.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-electric/35 flex flex-col justify-between relative overflow-hidden">
+                            <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-neon/15 blur-2xl pointer-events-none"></div>
+                            <div class="relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider">Timer Latihan Mandiri</span>
+                                <h2 class="font-display font-black text-xl uppercase mt-3">Plank & Core Stability (45 Detik)</h2>
+                                <p id="timer-status" class="text-xs text-blue-100/80 mt-1">Siap memulai sesi latihan</p>
+                            </div>
+
+                            <div class="relative z-10 my-8 text-center">
+                                <div id="timer-display" class="font-display font-black text-6xl sm:text-7xl tracking-tight text-neon drop-shadow-[0_0_20px_rgba(0,230,118,0.45)]">00:45</div>
+                            </div>
+
+                            <div class="relative z-10 grid grid-cols-3 gap-3">
+                                <button type="button" onclick="startWorkoutTimer()" class="btn-energetic py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs sm:text-sm cursor-pointer">
+                                    <i class="fa-solid fa-play mr-1"></i> Mulai
+                                </button>
+                                <button type="button" onclick="pauseWorkoutTimer()" class="py-3 rounded-xl bg-electric/80 hover:bg-electric text-white font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-pause mr-1"></i> Jeda
+                                </button>
+                                <button type="button" onclick="resetWorkoutTimer()" class="py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/15 transition-colors cursor-pointer">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Reset
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft flex flex-col justify-between space-y-4">
+                            <div class="space-y-4">
+                                <div>
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Jurnal Lapangan</span>
+                                    <h2 class="font-display font-black text-xl text-navy uppercase flex items-center gap-2 mt-0.5">
+                                        <i class="fa-solid fa-clipboard-check text-electric"></i> Logbook Aktivitas Praktik Lapangan
+                                    </h2>
+                                </div>
+                                <form onsubmit="submitPraktikLog(event)" class="space-y-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-navy mb-1">Lingkup Materi Praktik</label>
+                                        <select id="log-aktivitas" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-semibold text-navy outline-none focus:border-electric">
+                                            ${materiData.map(m => `<option value="${escapeHtmlAttr(m.kategori)}">${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-navy mb-1">Durasi / Repetisi</label>
+                                            <input type="text" id="log-durasi" required placeholder="mis. 30 menit" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy outline-none focus:border-electric">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-navy mb-1">Denyut Nadi (bpm)</label>
+                                            <input type="number" id="log-nadi" required placeholder="mis. 140" class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy outline-none focus:border-electric">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn-energetic w-full py-3 px-4 rounded-xl text-white font-display font-extrabold uppercase text-xs sm:text-sm tracking-wide cursor-pointer">
+                                        Simpan Logbook
+                                    </button>
+                                </form>
+                            </div>
+                            <div id="praktik-history" class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                                ${(state.praktikLogs || []).length > 0 ? state.praktikLogs.map(log => `
+                                    <span class="px-3 py-1.5 rounded-xl bg-neon-light text-neon-dark text-xs font-bold border border-neon/40">${escapeHtmlAttr(log.aktivitas)} • ${escapeHtmlAttr(log.durasi)} (${escapeHtmlAttr(log.nadiBpm || "-")} bpm)${window.currentUserRole === "GURU" && log.nama ? " — " + escapeHtmlAttr(log.nama) : ""}</span>
+                                `).join("") : `<span class="text-xs text-surface-gray italic">Belum ada logbook praktik tercatat.</span>`}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // VIEW 5: PANTAUAN KEBUGARAN
+        function renderPantauanKebugaranView() {
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Monitoring Fisik Peserta Didik</span>
+                        <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Pantauan Kebugaran Jasmani</h1>
+                        <p class="text-sm text-surface-gray mt-1">Rekap data antropometri dan hasil tes kebugaran jasmani pelajar SMK.</p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft">
+                        <h2 class="font-display font-extrabold text-lg text-navy uppercase mb-4">Hasil Tes Kebugaran Jasmani Pelajar Nusantara (TKPN)</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full min-w-[520px] text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-xs font-extrabold text-electric uppercase tracking-wider">
+                                        <th class="py-3 px-4">Komponen Tes</th>
+                                        <th class="py-3 px-4">Hasil Capaian</th>
+                                        <th class="py-3 px-4">Kategori</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-sm">
+                                    <tr>
+                                        <td class="py-3.5 px-4 font-bold text-navy">Sit & Reach (Kelentukan)</td>
+                                        <td class="py-3.5 px-4 text-slate-700">+14 cm</td>
+                                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-neon-light text-neon-dark border border-neon/40 text-xs font-bold">Baik</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 px-4 font-bold text-navy">Plank (Kekuatan Otot Inti)</td>
+                                        <td class="py-3.5 px-4 text-slate-700">65 Detik</td>
+                                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-neon-light text-neon-dark border border-neon/40 text-xs font-bold">Sangat Baik</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 px-4 font-bold text-navy">Push-Up 60 Detik</td>
+                                        <td class="py-3.5 px-4 text-slate-700">34 Repetisi</td>
+                                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-neon-light text-neon-dark border border-neon/40 text-xs font-bold">Baik</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3.5 px-4 font-bold text-navy">Pacer Test / Lari 12 Menit</td>
+                                        <td class="py-3.5 px-4 text-slate-700">2.450 Meter</td>
+                                        <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-lg bg-electric-light text-electric border border-electric/30 text-xs font-bold">Prima Siap Kerja</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== MENU TAMBAHAN: LKPD ====================
+        const lkpdList = [
+            { id: 'lkpd-1', lingkupId: 'olahraga-permainan', kode: 'LKPD-01', judul: 'Analisis Teknik Passing & Kerja Sama Tim Futsal / Voli', deskripsi: 'Amati teknik passing dan komunikasi tim saat praktik lapangan, lalu tuliskan hasil analisis kesalahan umum serta perbaikannya.', estimasi: '45 Menit', instruksi: ['Lakukan pemanasan dinamis bersama kelompok selama 10 menit.', 'Praktikkan 20 kali umpan pendek berpasangan dan catat tingkat akurasinya.', 'Tuliskan hasil pengamatan sikap tubuh, posisi kaki tumpu, dan komunikasi tim pada lembar jawaban.'] },
+            { id: 'lkpd-2', lingkupId: 'aktivitas-kebugaran-jasmani', kode: 'LKPD-02', judul: 'Proyek Ergonomi Kerja Bengkel & Program Circuit Training', deskripsi: 'Susun rancangan latihan kebugaran jasmani mandiri 3x seminggu untuk menunjang stamina praktik bengkel/lab SMK.', estimasi: '60 Menit', instruksi: ['Hitung IMT dan zona denyut nadi latihan menggunakan fitur Analisis Fisik.', 'Pilih 4 pos latihan (Plank, Squat, Push-Up, Jumping Jack) beserta durasi/repetisinya.', 'Tuliskan penerapan postur aman saat mengangkat beban di bengkel jurusan Anda.'] },
+            { id: 'lkpd-3', lingkupId: 'aktivitas-atletik', kode: 'LKPD-03', judul: 'Lembar Pengamatan Start Jongkok & Estafet 4x100m', deskripsi: 'Evaluasi koordinasi aba-aba start jongkok serta ketepatan serah-terima tongkat estafet pada zona pergantian.', estimasi: '45 Menit', instruksi: ['Lakukan 3 kali percobaan start jongkok (Bersedia - Siap - Ya).', 'Catat waktu tempuh jarak 30 meter menggunakan stopwatch.', 'Jelaskan perbedaan teknik visual dan non-visual pada pergantian tongkat estafet.'] },
+            { id: 'lkpd-4', lingkupId: 'budaya-hidup-sehat', kode: 'LKPD-04', judul: 'Studi Kasus Penanganan Cedera K3 Metode RICE & Menu Gizi', deskripsi: 'Simulasikan penanganan cedera keseleo di lingkungan sekolah dan rancang menu gizi seimbang pelajar SMK.', estimasi: '40 Menit', instruksi: ['Uraikan langkah pertolongan pertama cedera pergelangan kaki dengan prinsip RICE.', 'Susun menu sarapan, makan siang, dan makan malam bergizi seimbang.', 'Sertakan strategi hidrasi minimal 2 liter air putih saat hari praktik kejuruan.'] }
+        ];
+
+        function renderLKPDView() {
+            const filteredLkpd = state.selectedLkpdLingkup === 'semua'
+                ? lkpdList
+                : lkpdList.filter(item => item.lingkupId === state.selectedLkpdLingkup);
+            const selectedTask = lkpdList.find(item => item.id === state.activeLkpdId) || lkpdList[0];
+
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-electric/30">
+                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="max-w-2xl">
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider mb-3">
+                                    <i class="fa-solid fa-file-lines"></i> Menu Tambahan • Lembar Kerja Peserta Didik
+                                </span>
+                                <h1 class="font-display font-black text-2xl sm:text-3xl leading-tight uppercase">LKPD Digital PJOK SMK</h1>
+                                <p class="text-blue-100/85 text-sm sm:text-base mt-2">Pilih lembar kerja sesuai lingkup materi, selesaikan analisis aktivitas gerak, dan kumpulkan tugas.</p>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 shrink-0 min-w-[200px]">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-200 block">Status Pengumpulan</span>
+                                <p class="font-display font-black text-2xl text-neon mt-1">${state.lkpdSubmissions.length} / ${lkpdList.length} <span class="text-xs text-white font-semibold">Terkumpul</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="filterLkpdLingkup('semua')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${state.selectedLkpdLingkup === 'semua' ? 'bg-electric text-white shadow-electric-glow' : 'bg-white text-navy border border-slate-200 hover:border-electric'}">Semua LKPD (${lkpdList.length})</button>
+                        ${Array.from(new Set(lkpdList.map(l => l.lingkupId))).map(lid => {
+                            const mat = materiData.find(m => m.id === lid);
+                            return `<button type="button" onclick="filterLkpdLingkup('${lid}')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${state.selectedLkpdLingkup === lid ? 'bg-electric text-white shadow-electric-glow' : 'bg-white text-navy border border-slate-200 hover:border-electric'}">${escapeHtmlAttr(mat ? mat.kategori : lid)}</button>`;
+                        }).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+                        <div class="lg:col-span-2 space-y-4">
+                            ${filteredLkpd.map(item => {
+                                const isSubmitted = state.lkpdSubmissions.some(s => s.lkpdId === item.id);
+                                const isSelected = selectedTask.id === item.id;
+                                return `
+                                    <div onclick="selectActiveLkpd('${item.id}')" class="sport-card p-5 rounded-3xl bg-white border-2 transition-all cursor-pointer ${isSelected ? 'border-electric shadow-card-hover' : 'border-slate-200/90 shadow-soft hover:border-electric/50'}">
+                                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                                            <span class="px-2.5 py-1 rounded-lg bg-electric-light text-electric font-display font-extrabold text-[11px] uppercase">${escapeHtmlAttr(item.kode)}</span>
+                                            ${isSubmitted ? '<span class="px-2.5 py-1 rounded-lg bg-neon-light border border-neon/40 text-neon-dark text-[10px] font-extrabold uppercase">Terkumpul</span>' : '<span class="px-2.5 py-1 rounded-lg bg-action-light text-action text-[10px] font-extrabold uppercase">Belum Dikerjakan</span>'}
+                                        </div>
+                                        <h3 class="font-display font-extrabold text-sm sm:text-base text-navy">${escapeHtmlAttr(item.judul)}</h3>
+                                        <p class="text-xs text-surface-gray mt-1.5">${escapeHtmlAttr(item.deskripsi)}</p>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="lg:col-span-3 space-y-6">
+                            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft space-y-5">
+                                <div class="border-b border-slate-100 pb-4">
+                                    <span class="text-xs font-extrabold uppercase tracking-widest text-electric">${escapeHtmlAttr(selectedTask.kode)} • Lembar Kerja Aktif</span>
+                                    <h2 class="font-display font-black text-lg sm:text-xl text-navy uppercase mt-1">${escapeHtmlAttr(selectedTask.judul)}</h2>
+                                </div>
+                                <ol class="space-y-1.5 text-xs text-slate-700 list-decimal pl-4 p-4 rounded-2xl bg-surface-light border border-slate-200/80">
+                                    ${selectedTask.instruksi.map(step => `<li class="leading-relaxed">${escapeHtmlAttr(step)}</li>`).join('')}
+                                </ol>
+                                <form onsubmit="submitLkpdForm(event, '${selectedTask.id}')" class="space-y-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-navy mb-1">Nama Peserta Didik</label>
+                                            <input type="text" id="lkpd-nama" value="${escapeHtmlAttr(state.studentProfile.nama)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-semibold text-navy outline-none focus:border-electric">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-navy mb-1">Kelas & Jurusan</label>
+                                            <input type="text" id="lkpd-kelas" value="${escapeHtmlAttr(state.studentProfile.kelas)}" required class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-semibold text-navy outline-none focus:border-electric">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-navy mb-1">Hasil Analisis / Jawaban LKPD</label>
+                                        <textarea id="lkpd-jawaban" rows="4" required placeholder="Tuliskan hasil pengamatan gerak dan jawaban LKPD..." class="w-full px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy outline-none focus:border-electric"></textarea>
+                                    </div>
+                                    <div class="flex justify-end">
+                                        <button type="submit" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs sm:text-sm tracking-wide cursor-pointer">
+                                            <i class="fa-solid fa-paper-plane mr-1.5"></i> Kumpulkan Tugas LKPD
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterLkpdLingkup(lingkupId) { state.selectedLkpdLingkup = lingkupId; renderPage(); }
+        function selectActiveLkpd(lkpdId) { state.activeLkpdId = lkpdId; renderPage(); }
+
+        async function submitLkpdForm(e, lkpdId) {
+            e.preventDefault();
+            const task = lkpdList.find(l => l.id === lkpdId);
+            const jawaban = (document.getElementById('lkpd-jawaban')?.value || '').trim();
+            if (!task || !jawaban) return;
+            const res = await callGasApi('submitLkpd', { lkpdId: task.id, kode: task.kode, judul: task.judul, jawaban });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan tugas LKPD.', 'error');
+                return;
+            }
+            const record = res.item || { lkpdId: task.id, kode: task.kode, judul: task.judul, jawaban, waktu: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB' };
+            const existingIndex = state.lkpdSubmissions.findIndex(s => s.lkpdId === lkpdId && (!s.username || !window.currentUser || s.username === window.currentUser.username));
+            if (existingIndex > -1) state.lkpdSubmissions[existingIndex] = record;
+            else state.lkpdSubmissions.unshift(record);
+            addXP(40, `Tugas ${task.kode} tersimpan di Google Spreadsheet.`);
+            renderPage();
+        }
+
+        // ==================== MENU TAMBAHAN: ASESMEN ====================
+        function renderAsesmenTPLinksSection(activeMateriName) {
+            if (!state.asesmenLinkItems) state.asesmenLinkItems = [];
+            const filteredItems = (!activeMateriName || activeMateriName === 'Semua Materi')
+                ? state.asesmenLinkItems
+                : state.asesmenLinkItems.filter(item => {
+                    const mat = materiData.find(m => m.id === item.materiId);
+                    return mat && mat.kategori === activeMateriName;
+                });
+
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Tautan Soal Eksternal</span>
+                            <h2 class="font-display font-black text-lg sm:text-xl text-navy uppercase mt-0.5">Daftar Link Soal Asesmen</h2>
+                        </div>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-neon-light border border-neon/40 text-neon-dark text-xs font-extrabold uppercase">${filteredItems.length} Link Aktif</span>
+                    </div>
+                    ${filteredItems.length > 0 ? `
+                        <div class="space-y-3">
+                            ${filteredItems.map(linkItem => `
+                                <div class="p-4 rounded-2xl bg-surface-light border border-electric/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="min-w-0 space-y-1">
+                                        <span class="px-2 py-0.5 rounded-md bg-electric-light text-electric text-[10px] font-bold">${escapeHtmlAttr(linkItem.subJudul || 'Umum')}</span>
+                                        <p class="text-xs font-extrabold text-navy">${escapeHtmlAttr(linkItem.judul || 'Link Soal Asesmen')}</p>
+                                        <p class="text-xs text-slate-700">${escapeHtmlAttr(linkItem.tpText)}</p>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <a href="${escapeHtmlAttr(linkItem.url)}" target="_blank" rel="noopener noreferrer" class="btn-energetic inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-white font-display font-extrabold uppercase text-xs shrink-0">
+                                            <i class="fa-solid fa-up-right-from-square"></i> Buka Soal
+                                        </a>
+                                        ${window.currentUserRole === 'GURU' ? `
+                                            <button type="button" onclick="deleteAsesmenLinkItem('${escapeHtmlAttr(linkItem.id)}')" title="Hapus Link" class="w-9 h-9 rounded-xl bg-white hover:bg-action text-slate-400 hover:text-white border border-slate-200 flex items-center justify-center transition-colors cursor-pointer">
+                                                <i class="fa-solid fa-trash-can text-xs"></i>
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : `
+                        <div class="p-8 rounded-2xl bg-surface-light border border-dashed border-slate-300 text-center space-y-1.5">
+                            <i class="fa-solid fa-link-slash text-3xl text-slate-300"></i>
+                            <p class="text-sm font-bold text-navy">Belum ada link soal asesmen yang tersedia</p>
+                            <p class="text-xs text-surface-gray">Kelola tautan melalui menu <strong>Pengaturan → Atur Asesmen</strong>.</p>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderAsesmenView() {
+            const activeMateri = state.asesmenMateri || 'Semua Materi';
+            const totalLinkAll = (state.asesmenLinkItems || []).length;
+            return `
+                <div class="fade-in-up space-y-6">
+                    <div class="athletic-banner text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden border border-electric/30">
+                        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div>
+                                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neon/15 border border-neon/40 text-neon text-xs font-extrabold uppercase tracking-wider mb-3">
+                                    <i class="fa-solid fa-list-check"></i> Menu Tambahan • Link Soal Asesmen
+                                </span>
+                                <h1 class="font-display font-black text-2xl sm:text-3xl leading-tight uppercase">Link Soal Asesmen per Tujuan Pembelajaran</h1>
+                            </div>
+                            <div class="bg-white/10 border border-white/15 rounded-2xl p-4 shrink-0">
+                                <span class="text-[11px] font-bold uppercase text-blue-200 block">Link Aktif</span>
+                                <p class="font-display font-black text-2xl text-neon mt-1">${totalLinkAll}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="setAsesmenMateri('Semua Materi')" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${activeMateri === 'Semua Materi' ? 'bg-electric text-white shadow-electric-glow' : 'bg-white text-navy border border-slate-200'}">Semua Materi</button>
+                        ${materiData.map(mat => `
+                            <button type="button" onclick="setAsesmenMateri('${mat.kategori.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-xl text-xs font-bold cursor-pointer ${activeMateri === mat.kategori ? 'bg-electric text-white shadow-electric-glow' : 'bg-white text-navy border border-slate-200'}">${escapeHtmlAttr(mat.kategori)}</button>
+                        `).join('')}
+                    </div>
+
+                    ${renderAsesmenTPLinksSection(activeMateri)}
+                </div>
+            `;
+        }
+
+        function setAsesmenMateri(materi) {
+            state.asesmenMateri = materi || 'Semua Materi';
+            renderPage();
+        }
+
+        // ==================== SUB MENU PENGATURAN ====================
+        let selectedLingkupTP = 'olahraga-permainan';
+        let selectedSubIndexTP = 0;
+        let selectedLingkupBahan = 'olahraga-permainan';
+        let selectedSubIndexBahan = 0;
+        let selectedEditLkpdIndex = 0;
+        let selectedAsesmenLingkupId = 'olahraga-permainan';
+        let selectedAsesmenSubIdx = 0;
+        let selectedAsesmenTPIndices = [0];
+        let selectedLingkupBanner = 'olahraga-permainan';
+
+        function escapeHtmlAttr(str) {
+            return String(str || '')
+                .replace(/&/g, '&')
+                .replace(/"/g, '"')
+                .replace(/</g, '<')
+                .replace(/>/g, '>');
+        }
+
+        function changeLingkupTP(id) {
+            selectedLingkupTP = id;
+            selectedLingkupBahan = id;
+            selectedSubIndexTP = 0;
+            selectedSubIndexBahan = 0;
+            renderPage();
+        }
+
+        function changeSubLingkupTP(idx) {
+            selectedSubIndexTP = parseInt(idx, 10) || 0;
+            selectedSubIndexBahan = selectedSubIndexTP;
+            renderPage();
+        }
+
+        function changeLingkupBahan(id) {
+            selectedLingkupBahan = id;
+            selectedLingkupTP = id;
+            selectedSubIndexBahan = 0;
+            selectedSubIndexTP = 0;
+            renderPage();
+        }
+
+        function selectSubLingkupBahan(idx) {
+            selectedSubIndexBahan = parseInt(idx, 10) || 0;
+            selectedSubIndexTP = selectedSubIndexBahan;
+            renderPage();
+        }
+
+        function renderAturTPView() {
+            const currentItem = materiData.find(m => m.id === selectedLingkupTP) || materiData[0];
+            if (!currentItem.subLingkup) currentItem.subLingkup = [];
+            const currentSub = currentItem.subLingkup[selectedSubIndexTP];
+            const activeTujuan = currentSub ? (currentSub.tujuan || (currentSub.tujuan = [...currentItem.tujuan])) : currentItem.tujuan;
+
+            return `
+                <div class="fade-in-up max-w-4xl mx-auto space-y-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-electric">Pengaturan Kurikulum</span>
+                        <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Atur Tujuan Pembelajaran (TP)</h1>
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-navy mb-1.5">Lingkup Materi</label>
+                                <select onchange="changeLingkupTP(this.value)" class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                    ${materiData.map(m => `<option value="${m.id}" ${m.id === selectedLingkupTP ? 'selected' : ''}>${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-navy mb-1.5">Sub Lingkup</label>
+                                <select onchange="changeSubLingkupTP(this.value)" class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                    ${currentItem.subLingkup.map((s, i) => `<option value="${i}" ${i === selectedSubIndexTP ? 'selected' : ''}>${i + 1}. ${escapeHtmlAttr(s.judul)}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <form onsubmit="addKurikulumTPBundle(event)" class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="new-tp-input" required placeholder="Tambah rumusan TP baru..." class="flex-1 px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                            <button type="submit" class="btn-energetic px-5 py-2.5 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Tambah TP</button>
+                        </form>
+                        <div class="space-y-2.5">
+                            ${activeTujuan.map((tp, idx) => `
+                                <div class="flex items-start justify-between gap-3 p-3.5 rounded-2xl bg-surface-light border border-slate-200">
+                                    <p class="text-sm text-navy"><strong class="text-electric mr-2">TP.${idx + 1}</strong>${escapeHtmlAttr(tp)}</p>
+                                    <button type="button" onclick="deleteTP(${idx})" class="text-slate-400 hover:text-action cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function addKurikulumTPBundle(e) {
+            e.preventDefault();
+            const tpBaru = (document.getElementById('new-tp-input')?.value || '').trim();
+            if (!tpBaru) return;
+            const item = materiData.find(m => m.id === selectedLingkupTP) || materiData[0];
+            const sub = item.subLingkup && item.subLingkup[selectedSubIndexTP];
+            let nextList = [];
+            if (sub) {
+                if (!Array.isArray(sub.tujuan)) sub.tujuan = [...item.tujuan];
+                nextList = [...sub.tujuan, tpBaru];
+            } else {
+                nextList = [...item.tujuan, tpBaru];
+            }
+            const res = await callGasApi('syncTPList', {
+                lingkup_id: item.id,
+                sub_index: sub ? selectedSubIndexTP : -1,
+                tp_list: nextList
+            });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyinkronkan TP.', 'error');
+                return;
+            }
+            if (sub) sub.tujuan = nextList;
+            else item.tujuan = nextList;
+            showToast('Tujuan Pembelajaran tersimpan di Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        async function deleteTP(index) {
+            const item = materiData.find(m => m.id === selectedLingkupTP);
+            if (!item) return;
+            const sub = item.subLingkup && item.subLingkup[selectedSubIndexTP];
+            const target = sub ? (Array.isArray(sub.tujuan) ? sub.tujuan : [...item.tujuan]) : item.tujuan;
+            if (!target || target.length <= 1) return;
+            const nextList = target.filter((_, idx) => idx !== index);
+            const res = await callGasApi('syncTPList', {
+                lingkup_id: item.id,
+                sub_index: sub ? selectedSubIndexTP : -1,
+                tp_list: nextList
+            });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menghapus TP di server.', 'error');
+                return;
+            }
+            if (sub) sub.tujuan = nextList;
+            else item.tujuan = nextList;
+            showToast('Tujuan Pembelajaran dihapus dan disinkronkan.', 'success');
+            renderPage();
+        }
+
+        function renderAturBahanAjarView() {
+            const item = materiData.find(m => m.id === selectedLingkupBahan) || materiData[0];
+            const sub = (item.subLingkup && item.subLingkup[selectedSubIndexBahan]) || null;
+            return `
+                <div class="fade-in-up max-w-4xl mx-auto space-y-6">
+                    <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Atur Bahan Ajar</h1>
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <select onchange="changeLingkupBahan(this.value)" class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                ${materiData.map(m => `<option value="${m.id}" ${m.id === selectedLingkupBahan ? 'selected' : ''}>${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                            </select>
+                            <select onchange="selectSubLingkupBahan(this.value)" class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                ${(item.subLingkup || []).map((s, i) => `<option value="${i}" ${i === selectedSubIndexBahan ? 'selected' : ''}>${i + 1}. ${escapeHtmlAttr(s.judul)}</option>`).join('')}
+                            </select>
+                        </div>
+                        ${sub ? `
+                            <form onsubmit="saveSubLingkupContent(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-navy mb-1">Upload File (PDF/DOCX/PPTX)</label>
+                                    <input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" onchange="handleBahanFileUpload(event)" class="w-full px-3.5 py-2 rounded-xl bg-surface-light border border-slate-200 text-xs text-navy">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-navy mb-1">Link Video Pembelajaran</label>
+                                    <input type="url" id="sub-edit-video-link" value="${escapeHtmlAttr(sub.videoLink || '')}" placeholder="https://..." class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                                </div>
+                                <button type="submit" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Simpan Bahan Ajar</button>
+                            </form>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        let pendingBahanUpload = null;
+
+        function handleBahanFileUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const item = materiData.find(m => m.id === selectedLingkupBahan);
+            const sub = item && item.subLingkup && item.subLingkup[selectedSubIndexBahan];
+            if (!sub) return;
+            const reader = new FileReader();
+            reader.onload = function () {
+                const dataUrl = String(reader.result || '');
+                const base64 = dataUrl.indexOf(',') > -1 ? dataUrl.split(',')[1] : '';
+                pendingBahanUpload = {
+                    lingkup_id: item.id,
+                    sub_index: selectedSubIndexBahan,
+                    fileName: file.name,
+                    fileSize: file.size,
+                    fileType: file.type,
+                    fileDataBase64: base64
+                };
+                sub.fileBahanAjar = { name: file.name, size: file.size, type: file.type, url: URL.createObjectURL(file) };
+                showToast(`File "${file.name}" siap diunggah saat klik Simpan Bahan Ajar.`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveSubLingkupContent(e) {
+            e.preventDefault();
+            const item = materiData.find(m => m.id === selectedLingkupBahan);
+            const sub = item && item.subLingkup && item.subLingkup[selectedSubIndexBahan];
+            if (!sub) return;
+            const videoLink = (document.getElementById('sub-edit-video-link')?.value || '').trim();
+            const hasPending = pendingBahanUpload && pendingBahanUpload.lingkup_id === item.id && pendingBahanUpload.sub_index === selectedSubIndexBahan;
+            const existingFile = sub.fileBahanAjar || {};
+            showToast('Menyimpan bahan ajar ke Google Drive & Spreadsheet...', 'info');
+            const res = await callGasApi('saveBahanAjar', {
+                lingkup_id: item.id,
+                sub_index: selectedSubIndexBahan,
+                judul: sub.judul,
+                deskripsi: sub.deskripsi,
+                video_link: videoLink,
+                file_id: hasPending ? '' : (existingFile.fileId || ''),
+                file_name: hasPending ? pendingBahanUpload.fileName : (existingFile.name || ''),
+                file_size: hasPending ? pendingBahanUpload.fileSize : (existingFile.size || 0),
+                file_type: hasPending ? pendingBahanUpload.fileType : (existingFile.type || ''),
+                file_url: hasPending ? '' : (existingFile.url && !existingFile.url.startsWith('blob:') ? existingFile.url : ''),
+                fileDataBase64: hasPending ? pendingBahanUpload.fileDataBase64 : ''
+            });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan bahan ajar.', 'error');
+                return;
+            }
+            pendingBahanUpload = null;
+            sub.videoLink = videoLink;
+            if (res.item && res.item.file_url) {
+                sub.fileBahanAjar = {
+                    fileId: res.item.file_id,
+                    name: res.item.file_name,
+                    size: res.item.file_size,
+                    type: res.item.file_type,
+                    url: res.item.file_url
+                };
+            }
+            showToast('Bahan ajar tersimpan permanen di Google Drive & Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        function renderAturLKPDView() {
+            return `
+                <div class="fade-in-up max-w-4xl mx-auto space-y-6">
+                    <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Atur LKPD</h1>
+                    <form onsubmit="addLkpdMasterItem(event)" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft space-y-4">
+                        <h2 class="font-display font-extrabold text-sm text-navy uppercase">Tambah / Perbarui Master LKPD</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <select id="lkpd-new-lingkup" class="px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-xs font-bold text-navy">
+                                ${materiData.map(m => `<option value="${m.id}">${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                            </select>
+                            <input type="text" id="lkpd-new-kode" required placeholder="Kode (mis. LKPD-05)" class="px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-xs font-bold text-navy">
+                            <input type="text" id="lkpd-new-estimasi" value="45 Menit" placeholder="Estimasi waktu" class="px-3.5 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-xs font-bold text-navy">
+                        </div>
+                        <input type="text" id="lkpd-new-judul" required placeholder="Judul LKPD..." class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                        <textarea id="lkpd-new-deskripsi" rows="2" required placeholder="Deskripsi singkat tugas LKPD..." class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy"></textarea>
+                        <textarea id="lkpd-new-instruksi" rows="3" placeholder="Instruksi pengerjaan (pisahkan setiap langkah dengan baris baru)..." class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-xs text-navy"></textarea>
+                        <button type="submit" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Simpan LKPD ke Spreadsheet</button>
+                    </form>
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft space-y-3">
+                        <h2 class="font-display font-extrabold text-sm text-navy uppercase">Daftar LKPD Aktif (${lkpdList.length})</h2>
+                        ${lkpdList.map(item => `
+                            <div class="p-4 rounded-2xl bg-surface-light border border-slate-200 flex items-start justify-between gap-3">
+                                <div>
+                                    <span class="text-xs font-extrabold text-electric">${escapeHtmlAttr(item.kode)} • ${escapeHtmlAttr(item.estimasi || '45 Menit')}</span>
+                                    <p class="text-sm font-bold text-navy">${escapeHtmlAttr(item.judul)}</p>
+                                    <p class="text-xs text-surface-gray mt-1">${escapeHtmlAttr(item.deskripsi)}</p>
+                                </div>
+                                <button type="button" onclick="deleteLkpdMasterItem('${escapeHtmlAttr(item.id)}')" class="text-slate-400 hover:text-action cursor-pointer shrink-0"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft space-y-3">
+                        <h2 class="font-display font-extrabold text-sm text-navy uppercase">Pengumpulan LKPD Murid (${(state.lkpdSubmissions || []).length})</h2>
+                        ${(state.lkpdSubmissions || []).length > 0 ? state.lkpdSubmissions.map(sub => `
+                            <div class="p-4 rounded-2xl bg-surface-light border border-slate-200 space-y-1">
+                                <div class="flex items-center justify-between gap-2 text-xs">
+                                    <span class="font-extrabold text-electric">${escapeHtmlAttr(sub.kode)} • ${escapeHtmlAttr(sub.nama || sub.username || 'Murid')} (${escapeHtmlAttr(sub.kelas || '-')})</span>
+                                    <span class="text-surface-gray">${escapeHtmlAttr(sub.waktu || '')}</span>
+                                </div>
+                                <p class="text-xs text-slate-700 leading-relaxed">${escapeHtmlAttr(sub.jawaban)}</p>
+                            </div>
+                        `).join('') : `<p class="text-xs text-surface-gray italic">Belum ada pengumpulan LKPD dari murid.</p>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        async function addLkpdMasterItem(e) {
+            e.preventDefault();
+            const lingkupId = document.getElementById('lkpd-new-lingkup')?.value || materiData[0].id;
+            const kode = (document.getElementById('lkpd-new-kode')?.value || '').trim();
+            const estimasi = (document.getElementById('lkpd-new-estimasi')?.value || '45 Menit').trim();
+            const judul = (document.getElementById('lkpd-new-judul')?.value || '').trim();
+            const deskripsi = (document.getElementById('lkpd-new-deskripsi')?.value || '').trim();
+            const instruksiRaw = (document.getElementById('lkpd-new-instruksi')?.value || '').trim();
+            const instruksi = instruksiRaw ? instruksiRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean) : ['Kerjakan LKPD sesuai petunjuk guru PJOK.'];
+            if (!kode || !judul) return;
+            const res = await callGasApi('saveLkpdMaster', { lingkupId, kode, estimasi, judul, deskripsi, instruksi });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan LKPD.', 'error');
+                return;
+            }
+            if (res.item) lkpdList.push(res.item);
+            showToast('Master LKPD tersimpan di Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        async function deleteLkpdMasterItem(lkpdId) {
+            const res = await callGasApi('deleteLkpdMaster', { id: lkpdId });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menghapus LKPD.', 'error');
+                return;
+            }
+            const idx = lkpdList.findIndex(l => l.id === lkpdId);
+            if (idx > -1) lkpdList.splice(idx, 1);
+            showToast('LKPD dihapus dari Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        function renderAturAsesmenView() {
+            const currentMat = materiData.find(m => m.id === selectedAsesmenLingkupId) || materiData[0];
+            const subList = currentMat.subLingkup || [];
+            const currentSub = subList[selectedAsesmenSubIdx];
+            const tpList = (currentSub && currentSub.tujuan && currentSub.tujuan.length > 0) ? currentSub.tujuan : currentMat.tujuan;
+
+            return `
+                <div class="fade-in-up max-w-4xl mx-auto space-y-6">
+                    <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Atur Asesmen</h1>
+                    <form onsubmit="addAsesmenLinkItem(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <select onchange="selectedAsesmenLingkupId=this.value;selectedAsesmenSubIdx=0;renderPage();" class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                ${materiData.map(m => `<option value="${m.id}" ${m.id === selectedAsesmenLingkupId ? 'selected' : ''}>${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                            </select>
+                            <select onchange="selectedAsesmenSubIdx=parseInt(this.value,10)||0;renderPage();" class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                                ${subList.map((s, idx) => `<option value="${idx}" ${idx === selectedAsesmenSubIdx ? 'selected' : ''}>${idx + 1}. ${escapeHtmlAttr(s.judul)}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            ${tpList.map((tp, idx) => `
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl bg-surface-light border border-slate-200 text-xs cursor-pointer">
+                                    <input type="checkbox" ${selectedAsesmenTPIndices.includes(idx) ? 'checked' : ''} onchange="toggleAturAsesmenTP(${idx})" class="mt-0.5">
+                                    <span><strong>TP.${idx + 1}</strong> — ${escapeHtmlAttr(tp)}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" id="new-asesmen-judul" placeholder="Judul Link Soal" class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                            <input type="url" id="new-asesmen-url" required placeholder="https://forms.gle/..." class="px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                        </div>
+                        <button type="submit" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Tambah Link Soal</button>
+                    </form>
+                    ${renderAsesmenTPLinksSection('Semua Materi')}
+                </div>
+            `;
+        }
+
+        function toggleAturAsesmenTP(idx) {
+            const pos = selectedAsesmenTPIndices.indexOf(idx);
+            if (pos > -1) selectedAsesmenTPIndices.splice(pos, 1);
+            else selectedAsesmenTPIndices.push(idx);
+            renderPage();
+        }
+
+        async function addAsesmenLinkItem(e) {
+            e.preventDefault();
+            const url = (document.getElementById('new-asesmen-url')?.value || '').trim();
+            if (!url) return;
+            const mat = materiData.find(m => m.id === selectedAsesmenLingkupId) || materiData[0];
+            const sub = (mat.subLingkup || [])[selectedAsesmenSubIdx];
+            const tpList = (sub && sub.tujuan && sub.tujuan.length > 0) ? sub.tujuan : mat.tujuan;
+            const chosen = selectedAsesmenTPIndices.map(i => tpList[i]).filter(Boolean);
+            const payload = {
+                materiId: mat.id,
+                subJudul: sub ? sub.judul : 'Umum',
+                tpText: chosen.join(' | ') || 'TP Umum',
+                judul: (document.getElementById('new-asesmen-judul')?.value || '').trim() || 'Link Soal Asesmen',
+                url
+            };
+            const res = await callGasApi('addAsesmenLink', payload);
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan link soal.', 'error');
+                return;
+            }
+            state.asesmenLinkItems.push(res.item || { id: 'link-' + Date.now(), ...payload });
+            showToast('Link soal asesmen tersimpan di Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        async function deleteAsesmenLinkItem(linkId) {
+            const res = await callGasApi('deleteAsesmenLink', { id: linkId });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menghapus link asesmen.', 'error');
+                return;
+            }
+            state.asesmenLinkItems = (state.asesmenLinkItems || []).filter(item => item.id !== linkId);
+            showToast('Link asesmen dihapus dari Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        function renderAturBannerView() {
+            const item = materiData.find(m => m.id === selectedLingkupBanner) || materiData[0];
+            return `
+                <div class="fade-in-up max-w-4xl mx-auto space-y-6">
+                    <h1 class="font-display font-black text-2xl sm:text-3xl text-navy uppercase">Atur Banner Materi</h1>
+                    <form onsubmit="saveBannerSettings(event)" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-soft space-y-4">
+                        <select onchange="selectedLingkupBanner=this.value;renderPage();" class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm font-bold text-navy">
+                            ${materiData.map(m => `<option value="${m.id}" ${m.id === selectedLingkupBanner ? 'selected' : ''}>${escapeHtmlAttr(m.kategori)}</option>`).join('')}
+                        </select>
+                        <input type="text" id="banner-judul" value="${escapeHtmlAttr(item.judul)}" required class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">
+                        <textarea id="banner-deskripsi" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-surface-light border border-slate-200 text-sm text-navy">${escapeHtmlAttr(item.deskripsi)}</textarea>
+                        <button type="submit" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Simpan Banner</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        async function saveBannerSettings(e) {
+            e.preventDefault();
+            const item = materiData.find(m => m.id === selectedLingkupBanner);
+            if (!item) return;
+            const judul = (document.getElementById('banner-judul')?.value || item.judul).trim();
+            const deskripsi = (document.getElementById('banner-deskripsi')?.value || item.deskripsi).trim();
+            const res = await callGasApi('saveBanner', { lingkup_id: item.id, judul, deskripsi });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan banner.', 'error');
+                return;
+            }
+            item.judul = judul;
+            item.deskripsi = deskripsi;
+            showToast('Banner materi tersimpan di Spreadsheet.', 'success');
+            renderPage();
+        }
+
+        // ==================== STATE APLIKASI ====================
+        const state = {
+            currentPage: 'beranda',
+            currentSubLingkup: null,
+            selectedCategory: 'Semua',
+            searchQuery: '',
+            xp: 0,
+            timerSeconds: 45,
+            timerInterval: null,
+            quizAnswers: {},
+            quizSubmitted: false,
+            selectedLkpdLingkup: 'semua',
+            activeLkpdId: 'lkpd-1',
+            lkpdSubmissions: [],
+            praktikLogs: [],
+            asesmenMateri: 'Semua Materi',
+            asesmenLinkItems: [],
+            studentProfile: {
+                nama: '',
+                kelas: '',
+                sekolah: '',
+                role: ''
+            }
+        };
+
+        function createMateriCard(item) {
+            const subCount = (item.subLingkup || []).length;
+            return `
+                <article onclick="navigateTo('${item.id}')" class="sport-card group bg-white rounded-3xl border border-slate-200/90 shadow-soft hover:shadow-card-hover hover:border-electric p-5 flex flex-col justify-between cursor-pointer overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-electric via-blue-400 to-neon opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-electric-light text-electric text-xs font-extrabold">
+                                <i class="fa-solid ${item.icon}"></i>
+                                <span>${escapeHtmlAttr(item.kategori)}</span>
+                            </span>
+                            <span class="text-[11px] font-bold text-neon-dark bg-neon-light border border-neon/30 px-2.5 py-1 rounded-lg">${subCount} Sub Lingkup</span>
+                        </div>
+                        <div class="rounded-2xl overflow-hidden bg-surface-light border border-slate-100 p-2 mb-4">${item.svgIllustration}</div>
+                        <h3 class="font-display font-extrabold text-base text-navy group-hover:text-electric transition-colors leading-snug">${escapeHtmlAttr(item.judul)}</h3>
+                        <p class="text-xs text-surface-gray mt-2 line-clamp-3 leading-relaxed">${escapeHtmlAttr(item.deskripsi)}</p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-semibold text-slate-400">${escapeHtmlAttr(item.durasi)}</span>
+                        <button type="button" onclick="event.stopPropagation(); navigateTo('${item.id}')" class="px-4 py-2 rounded-xl bg-electric group-hover:bg-action text-white text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer">
+                            <span>Pelajari</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function getActiveQuizQuestions(sub) {
+            if (sub && Array.isArray(sub.evaluasiQuestions) && sub.evaluasiQuestions.length > 0) return sub.evaluasiQuestions;
+            return [];
+        }
+
+        function renderEvaluasiView(sub) {
+            const activeQuestions = getActiveQuizQuestions(sub);
+            if (!activeQuestions.length) return '';
+            let score = 0;
+            if (state.quizSubmitted) {
+                activeQuestions.forEach((item, idx) => { if (state.quizAnswers[idx] === item.answer) score++; });
+            }
+            return `
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft space-y-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <h2 class="font-display font-black text-xl text-navy uppercase">Kuis Pemahaman Materi</h2>
+                        ${state.quizSubmitted ? `<span class="px-4 py-2 rounded-xl bg-navy-dark text-neon font-display font-extrabold text-xs uppercase">Skor: ${Math.round((score / activeQuestions.length) * 100)} / 100</span>` : ''}
+                    </div>
+                    <div class="space-y-4">
+                        ${activeQuestions.map((item, qIdx) => `
+                            <div class="p-4 rounded-2xl bg-surface-light border border-slate-200 space-y-2.5">
+                                <p class="text-sm font-bold text-navy">${qIdx + 1}. ${escapeHtmlAttr(item.q)}</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                    ${item.options.map((opt, oIdx) => `
+                                        <button type="button" onclick="selectQuizOption(${qIdx}, ${oIdx})" class="text-left p-3 rounded-xl border text-xs cursor-pointer ${state.quizAnswers[qIdx] === oIdx ? 'bg-electric-light border-electric text-electric font-bold' : 'bg-white border-slate-200 text-navy'}">${String.fromCharCode(65 + oIdx)}. ${escapeHtmlAttr(opt)}</button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="button" onclick="submitQuiz()" class="btn-energetic px-6 py-3 rounded-xl text-white font-display font-extrabold uppercase text-xs cursor-pointer">Periksa Jawaban</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectQuizOption(qIdx, oIdx) {
+            if (state.quizSubmitted) return;
+            state.quizAnswers[qIdx] = oIdx;
+            renderPage();
+        }
+
+        function submitQuiz() {
+            state.quizSubmitted = true;
+            addXP(25, 'Kuis evaluasi selesai.');
+            renderPage();
+        }
+
+        function startWorkoutTimer() {
+            if (state.timerInterval) return;
+            state.timerInterval = setInterval(() => {
+                if (state.timerSeconds > 0) {
+                    state.timerSeconds--;
+                    const disp = document.getElementById('timer-display');
+                    if (disp) disp.textContent = `00:${state.timerSeconds < 10 ? '0' + state.timerSeconds : state.timerSeconds}`;
+                } else {
+                    pauseWorkoutTimer();
+                    addXP(20, 'Tantangan Plank selesai.');
+                }
+            }, 1000);
+        }
+
+        function pauseWorkoutTimer() {
+            if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
+        }
+
+        function resetWorkoutTimer() {
+            pauseWorkoutTimer();
+            state.timerSeconds = 45;
+            const disp = document.getElementById('timer-display');
+            if (disp) disp.textContent = '00:45';
+        }
+
+        function toggleAnalisisFisikPopover() {
+            document.getElementById('analisis-fisik-popover')?.classList.toggle('hidden');
+        }
+
+        function hitungKebugaran() {
+            const bb = parseFloat(document.getElementById('input-bb').value) || 60;
+            const tbCm = parseFloat(document.getElementById('input-tb').value) || 168;
+            const usia = parseInt(document.getElementById('input-usia').value, 10) || 16;
+            const imt = (bb / Math.pow(tbCm / 100, 2)).toFixed(1);
+            const maxHR = 220 - usia;
+            document.getElementById('imt-value').innerHTML = `${imt} <span class="text-xs font-bold text-neon-dark">(Terhitung)</span>`;
+            document.getElementById('nadi-value').textContent = `${Math.round(maxHR * 0.6)} - ${Math.round(maxHR * 0.8)} bpm`;
+            showToast('Status IMT & zona nadi diperbarui.', 'success');
+        }
+
+        async function submitPraktikLog(e) {
+            e.preventDefault();
+            const aktivitas = document.getElementById('log-aktivitas').value;
+            const durasi = document.getElementById('log-durasi').value.trim();
+            const nadi = document.getElementById('log-nadi').value;
+            const res = await callGasApi('submitPraktikLog', { aktivitas, durasi, nadi_bpm: nadi });
+            if (!res.success) {
+                showToast(res.message || 'Gagal menyimpan logbook praktik.', 'error');
+                return;
+            }
+            const item = res.item || { aktivitas, durasi, nadiBpm: nadi, nama: window.currentUser ? window.currentUser.nama : '' };
+            if (!Array.isArray(state.praktikLogs)) state.praktikLogs = [];
+            state.praktikLogs.unshift(item);
+            addXP(30, 'Logbook praktik tersimpan di Spreadsheet.');
+            renderPage();
+        }
+
+        function openMateriDetail(materiId) { navigateTo(materiId); }
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal?.classList.add('hidden');
+            modal?.classList.remove('flex');
+        }
+
+        function addXP(points, message) {
+            state.xp += points;
+            if (message) showToast(`+${points} XP • ${message}`, 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `${type === 'success' ? 'bg-navy-dark border-neon/60' : 'bg-navy border-electric/50'} text-white px-4 py-3 rounded-2xl shadow-xl border text-xs font-bold flex items-center gap-2.5 fade-in-up pointer-events-auto`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function togglePengaturanSubmenu() {
+            if (window.currentUserRole !== 'GURU') return;
+            const submenu = document.getElementById('pengaturan-submenu');
+            const chevron = document.getElementById('pengaturan-chevron');
+            if (!submenu) return;
+            const isHidden = submenu.classList.toggle('hidden');
+            chevron?.classList.toggle('rotate-180', !isHidden);
+        }
+
+        function openMobileDrawer() {
+            document.getElementById('sidebar')?.classList.remove('-translate-x-full');
+            document.getElementById('mobile-drawer-overlay')?.classList.remove('hidden');
+        }
+
+        function closeMobileDrawer() {
+            document.getElementById('sidebar')?.classList.add('-translate-x-full');
+            document.getElementById('mobile-drawer-overlay')?.classList.add('hidden');
+        }
+
+        function navigateTo(pageId) {
+            if (!hasActiveSession()) {
+                return;
+            }
+            const pengaturanSubPages = ['atur-tp', 'atur-bahan-ajar', 'atur-lkpd', 'atur-asesmen', 'atur-banner'];
+            const muridRestricted = [...pengaturanSubPages, 'aktivitas-praktik', 'pantauan-kebugaran'];
+
+            if (window.currentUserRole === 'MURID' && muridRestricted.includes(pageId)) {
+                showToast('Akses halaman ini dibatasi untuk peran Guru.');
+                pageId = 'olahraga-permainan';
+            }
+
+            state.currentPage = pageId;
+            state.currentSubLingkup = null;
+
+            document.querySelectorAll('.nav-item, .sub-nav-item').forEach(btn => {
+                const isActive = btn.getAttribute('data-nav') === pageId;
+                btn.classList.toggle('bg-electric', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('shadow-electric-glow', isActive);
+            });
+
+            if (pengaturanSubPages.includes(pageId) && window.currentUserRole === 'GURU') {
+                document.getElementById('pengaturan-submenu')?.classList.remove('hidden');
+                document.getElementById('pengaturan-chevron')?.classList.add('rotate-180');
+            }
+
+            const breadcrumb = document.getElementById('breadcrumb-current');
+            if (breadcrumb) {
+                const labels = {
+                    'beranda': 'Beranda Utama',
+                    'aktivitas-praktik': 'Aktivitas Praktik',
+                    'pantauan-kebugaran': 'Pantauan Kebugaran',
+                    'lkpd': 'LKPD',
+                    'asesmen': 'Asesmen',
+                    'atur-tp': 'Pengaturan • Atur Tujuan Pembelajaran',
+                    'atur-bahan-ajar': 'Pengaturan • Atur Bahan Ajar',
+                    'atur-lkpd': 'Pengaturan • Atur LKPD',
+                    'atur-asesmen': 'Pengaturan • Atur Asesmen',
+                    'atur-banner': 'Pengaturan • Atur Banner Materi'
+                };
+                const matItem = materiData.find(m => m.id === pageId);
+                breadcrumb.textContent = matItem ? matItem.kategori : (labels[pageId] || 'Beranda Utama');
+            }
+
+            closeMobileDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderPage();
+        }
+
+        // ==================== PDF.JS PREVIEW ====================
+        let currentPdfDoc = null;
+        let currentPdfPage = 1;
+        let pdfRenderTask = null;
+
+        async function loadPdfPreview(fileUrl) {
+            const canvas = document.getElementById('pdf-render-canvas');
+            const infoEl = document.getElementById('pdf-page-info');
+            if (!canvas || !infoEl || !window.pdfjsLib) return;
+            try {
+                currentPdfDoc = await pdfjsLib.getDocument(fileUrl).promise;
+                currentPdfPage = 1;
+                await renderPdfPage(currentPdfPage);
+            } catch (err) {
+                infoEl.textContent = 'Gagal memuat pratinjau PDF.';
+            }
+        }
+
+        async function renderPdfPage(pageNum) {
+            const canvas = document.getElementById('pdf-render-canvas');
+            const infoEl = document.getElementById('pdf-page-info');
+            const prevBtn = document.getElementById('pdf-prev-btn');
+            const nextBtn = document.getElementById('pdf-next-btn');
+            if (!canvas || !currentPdfDoc) return;
+            if (pdfRenderTask) pdfRenderTask.cancel();
+            const page = await currentPdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: 1.4 });
+            const ctx = canvas.getContext('2d');
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            pdfRenderTask = page.render({ canvasContext: ctx, viewport });
+            await pdfRenderTask.promise;
+            if (infoEl) infoEl.textContent = `Halaman ${pageNum} dari ${currentPdfDoc.numPages}`;
+            if (prevBtn) prevBtn.disabled = pageNum <= 1;
+            if (nextBtn) nextBtn.disabled = pageNum >= currentPdfDoc.numPages;
+        }
+
+        function changePdfPage(delta) {
+            if (!currentPdfDoc) return;
+            const target = currentPdfPage + delta;
+            if (target >= 1 && target <= currentPdfDoc.numPages) {
+                currentPdfPage = target;
+                renderPdfPage(currentPdfPage);
+            }
+        }
+
+        function renderPage() {
+            const container = document.getElementById('app-content');
+            if (!container) return;
+            const page = state.currentPage;
+            const isMateriLingkup = materiData.some(m => m.id === page);
+
+            if (isMateriLingkup && state.currentSubLingkup && state.currentSubLingkup.materiId === page) {
+                container.innerHTML = renderSubLingkupDetailPage(page, state.currentSubLingkup.subIndex);
+                const item = materiData.find(m => m.id === page);
+                const sub = item && item.subLingkup && item.subLingkup[state.currentSubLingkup.subIndex];
+                if (sub && sub.fileBahanAjar && ((sub.fileBahanAjar.name || '').toLowerCase().endsWith('.pdf') || sub.fileBahanAjar.type === 'application/pdf')) {
+                    loadPdfPreview(sub.fileBahanAjar.url);
+                }
+            } else if (isMateriLingkup) container.innerHTML = renderLingkupDetailPage(page);
+            else if (page === 'aktivitas-praktik') container.innerHTML = renderPraktikView();
+            else if (page === 'pantauan-kebugaran') container.innerHTML = renderPantauanKebugaranView();
+            else if (page === 'lkpd') container.innerHTML = renderLKPDView();
+            else if (page === 'asesmen') container.innerHTML = renderAsesmenView();
+            else if (page === 'atur-tp') container.innerHTML = renderAturTPView();
+            else if (page === 'atur-bahan-ajar') container.innerHTML = renderAturBahanAjarView();
+            else if (page === 'atur-lkpd') container.innerHTML = renderAturLKPDView();
+            else if (page === 'atur-asesmen') container.innerHTML = renderAturAsesmenView();
+            else if (page === 'atur-banner') container.innerHTML = renderAturBannerView();
+            else container.innerHTML = renderBerandaView();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('mobile-menu-btn')?.addEventListener('click', openMobileDrawer);
+            document.getElementById('mobile-close-btn')?.addEventListener('click', closeMobileDrawer);
+            document.getElementById('mobile-drawer-overlay')?.addEventListener('click', closeMobileDrawer);
+
+            const collapseBtn = document.getElementById('sidebar-collapse-btn');
+            const sidebar = document.getElementById('sidebar');
+            const collapseIcon = document.getElementById('collapse-icon');
+            collapseBtn?.addEventListener('click', () => {
+                const isCollapsed = sidebar.classList.toggle('w-20');
+                sidebar.classList.toggle('w-72', !isCollapsed);
+                document.querySelectorAll('.sidebar-text').forEach(el => el.classList.toggle('hidden', isCollapsed));
+                collapseIcon?.classList.toggle('fa-chevron-right', isCollapsed);
+                collapseIcon?.classList.toggle('fa-chevron-left', !isCollapsed);
+            });
+        });
+    </script>
+
+    <!-- ==================== SCRIPT LOGIN GATE, RBAC, THEME & SINKRONISASI GAS ==================== -->
+    <script>
+        let selectedRole = 'MURID';
+        window.currentUserRole = null;
+        window.currentUser = null;
+        window.sessionToken = null;
+
+        function getActiveGasUrl() {
+            const fromConfig = (window.EPJOK_CONFIG && window.EPJOK_CONFIG.GAS_WEBAPP_URL) ? String(window.EPJOK_CONFIG.GAS_WEBAPP_URL).trim() : '';
+            if (fromConfig && fromConfig.startsWith('http') && fromConfig.indexOf('PASTE_URL') === -1) {
+                return fromConfig;
+            }
+            return '';
+        }
+
+        async function callGasApi(action, payload) {
+            const gasUrl = getActiveGasUrl();
+            const requestBody = {
+                action: action,
+                token: window.sessionToken || '',
+                payload: payload || {}
+            };
+
+            // 1. Transport utama: HTTP POST CORS-simple ke Google Apps Script Web App URL
+            if (gasUrl) {
+                try {
+                    const response = await fetch(gasUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(requestBody),
+                        redirect: 'follow'
+                    });
+                    const text = await response.text();
+                    try {
+                        return JSON.parse(text);
+                    } catch (parseErr) {
+                        return {
+                            success: false,
+                            message: 'Respon GAS bukan JSON. Pastikan Web App di-deploy dengan akses "Siapa saja (Anyone)" dan menggunakan URL /exec terbaru.'
+                        };
+                    }
+                } catch (netErr) {
+                    return {
+                        success: false,
+                        message: 'Gagal menghubungi GAS URL: ' + (netErr && netErr.message ? netErr.message : 'Network error')
+                    };
+                }
+            }
+
+            // 2. Fallback otomatis: google.script.run jika file di-host langsung di GAS HtmlService
+            if (typeof google !== 'undefined' && google.script && google.script.run && typeof google.script.run.apiDispatch === 'function') {
+                return new Promise(function (resolve) {
+                    google.script.run
+                        .withSuccessHandler(function (res) { resolve(res || { success: false, message: 'Respon kosong dari GAS.' }); })
+                        .withFailureHandler(function (err) { resolve({ success: false, message: (err && err.message) ? err.message : 'Gagal menjalankan google.script.run.' }); })
+                        .apiDispatch(requestBody);
+                });
+            }
+
+            return {
+                success: false,
+                message: 'GAS URL belum disisipkan. Silakan isi EPJOK_CONFIG.GAS_WEBAPP_URL pada kode HTML.'
+            };
+        }
+
+        async function hydrateFromServer() {
+            const res = await callGasApi('bootstrap', {});
+            if (!res || !res.success) {
+                if (res && res.message) showToast(res.message, 'error');
+                return false;
+            }
+
+            if (res.user) {
+                window.currentUser = res.user;
+                applyRoleAccess(res.user.role);
+                applyUserIdentity(res.user);
+            }
+
+            // 1. Terapkan Materi_Config (Banner, Video Link, File Bahan Ajar)
+            if (Array.isArray(res.materiConfig)) {
+                res.materiConfig.forEach(cfg => {
+                    const item = materiData.find(m => m.id === cfg.lingkup_id);
+                    if (!item) return;
+                    if (Number(cfg.sub_index) < 0) {
+                        if (cfg.judul) item.judul = cfg.judul;
+                        if (cfg.deskripsi) item.deskripsi = cfg.deskripsi;
+                    } else if (item.subLingkup && item.subLingkup[Number(cfg.sub_index)]) {
+                        const sub = item.subLingkup[Number(cfg.sub_index)];
+                        if (cfg.video_link) sub.videoLink = cfg.video_link;
+                        if (cfg.file_url || cfg.file_name) {
+                            sub.fileBahanAjar = {
+                                fileId: cfg.file_id || '',
+                                name: cfg.file_name || 'Bahan Ajar',
+                                size: cfg.file_size || 0,
+                                type: cfg.file_type || '',
+                                url: cfg.file_url || ''
+                            };
+                        }
+                    }
+                });
+            }
+
+            // 2. Terapkan Tujuan_Pembelajaran
+            if (Array.isArray(res.tujuanPembelajaran) && res.tujuanPembelajaran.length > 0) {
+                const grouped = {};
+                res.tujuanPembelajaran.forEach(row => {
+                    const key = `${row.lingkup_id}::${row.sub_index}`;
+                    if (!grouped[key]) grouped[key] = [];
+                    grouped[key].push(row);
+                });
+                Object.keys(grouped).forEach(key => {
+                    const parts = key.split('::');
+                    const lingkupId = parts[0];
+                    const subIdx = Number(parts[1]);
+                    const sortedTexts = grouped[key]
+                        .sort((a, b) => (Number(a.urutan) || 0) - (Number(b.urutan) || 0))
+                        .map(r => r.tp_text)
+                        .filter(Boolean);
+                    const item = materiData.find(m => m.id === lingkupId);
+                    if (!item || sortedTexts.length === 0) return;
+                    if (subIdx < 0) {
+                        item.tujuan = sortedTexts;
+                    } else if (item.subLingkup && item.subLingkup[subIdx]) {
+                        item.subLingkup[subIdx].tujuan = sortedTexts;
+                    }
+                });
+            }
+
+            // 3. Terapkan Asesmen_Links
+            if (Array.isArray(res.asesmenLinks)) {
+                state.asesmenLinkItems = res.asesmenLinks;
+            }
+
+            // 4. Terapkan LKPD_Master
+            if (Array.isArray(res.lkpdMaster) && res.lkpdMaster.length > 0) {
+                lkpdList.splice(0, lkpdList.length, ...res.lkpdMaster);
+                if (!lkpdList.some(l => l.id === state.activeLkpdId)) {
+                    state.activeLkpdId = lkpdList[0].id;
+                }
+            }
+
+            // 5. Terapkan LKPD_Submissions & Praktik_Logs
+            if (Array.isArray(res.lkpdSubmissions)) {
+                state.lkpdSubmissions = res.lkpdSubmissions;
+            }
+            if (Array.isArray(res.praktikLogs)) {
+                state.praktikLogs = res.praktikLogs;
+            }
+
+            renderPage();
+            return true;
+        }
+
+        function hasActiveSession() {
+            return Boolean(window.currentUserRole && window.currentUser);
+        }
+
+        function getInitials(name) {
+            return String(name || '')
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(w => w[0] ? w[0].toUpperCase() : '')
+                .join('') || '--';
+        }
+
+        function applyUserIdentity(userObj) {
+            const nama = (userObj && userObj.nama) ? String(userObj.nama).trim() : '';
+            const kelas = (userObj && userObj.kelas) ? String(userObj.kelas).trim() : '';
+            const sekolah = (userObj && userObj.sekolah) ? String(userObj.sekolah).trim() : '';
+            const initials = (userObj && userObj.initials) ? String(userObj.initials).trim() : getInitials(nama);
+
+            if (typeof state !== 'undefined' && state.studentProfile) {
+                state.studentProfile.nama = nama;
+                state.studentProfile.kelas = kelas;
+                state.studentProfile.sekolah = sekolah;
+                state.studentProfile.role = (userObj && userObj.role) ? userObj.role : '';
+            }
+
+            const elName = document.getElementById('sidebar-user-name');
+            const elMeta = document.getElementById('sidebar-user-meta');
+            const elInit = document.getElementById('sidebar-user-initials');
+            if (elName) elName.textContent = nama || 'Pengguna';
+            if (elMeta) elMeta.textContent = [kelas, sekolah].filter(Boolean).join(' • ') || 'Sesi Aktif';
+            if (elInit) elInit.textContent = initials;
+        }
+
+        function applyRoleAccess(role) {
+            const normalizedRole = role === 'GURU' ? 'GURU' : 'MURID';
+            window.currentUserRole = normalizedRole;
+
+            const pengaturanWrapper = document.getElementById('pengaturan-menu-wrapper');
+            const pengaturanSubmenu = document.getElementById('pengaturan-submenu');
+            const roleBadge = document.getElementById('active-role-badge');
+
+            if (normalizedRole === 'GURU') {
+                pengaturanWrapper?.classList.remove('hidden');
+                if (roleBadge) {
+                    roleBadge.innerHTML = '<i class="fa-solid fa-chalkboard-user text-[11px]"></i><span>Guru</span>';
+                    roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neon-light border border-neon/40 text-neon-dark text-xs font-extrabold uppercase tracking-wider';
+                }
+            } else {
+                pengaturanWrapper?.classList.add('hidden');
+                pengaturanSubmenu?.classList.add('hidden');
+                if (roleBadge) {
+                    roleBadge.innerHTML = '<i class="fa-solid fa-user-graduate text-[11px]"></i><span>Murid</span>';
+                    roleBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-electric-light border border-electric/25 text-electric text-xs font-extrabold uppercase tracking-wider';
+                }
+            }
+        }
+
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const iconClass = isDark ? 'fa-solid fa-sun text-sm text-neon' : 'fa-solid fa-moon text-sm';
+            ['theme-icon-desktop', 'theme-icon-mobile', 'theme-icon-login'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.className = iconClass;
+            });
+            try { localStorage.setItem('epjok_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        function toggleDarkMode() {
+            const isCurrentlyDark = document.documentElement.classList.contains('dark');
+            applyTheme(isCurrentlyDark ? 'light' : 'dark');
+        }
+
+        async function unlockAppShell(role, userObj, token) {
+            const activeRole = (userObj && userObj.role) ? userObj.role : role;
+            window.sessionToken = token || null;
+            window.currentUser = userObj || { role: activeRole };
+            try {
+                if (window.sessionToken) sessionStorage.setItem('epjok_session_token', window.sessionToken);
+            } catch (e) {}
+
+            applyRoleAccess(activeRole);
+            applyUserIdentity(window.currentUser);
+
+            document.getElementById('login-gate')?.classList.add('hidden');
+            document.getElementById('app-shell')?.classList.remove('hidden');
+
+            if (activeRole === 'MURID') navigateTo('olahraga-permainan');
+            else navigateTo('beranda');
+
+            await hydrateFromServer();
+        }
+
+        function clearSessionState() {
+            window.currentUserRole = null;
+            window.currentUser = null;
+            window.sessionToken = null;
+            if (typeof pauseWorkoutTimer === 'function') pauseWorkoutTimer();
+            if (typeof state !== 'undefined') {
+                state.currentSubLingkup = null;
+                state.currentPage = 'beranda';
+                state.quizAnswers = {};
+                state.quizSubmitted = false;
+                state.lkpdSubmissions = [];
+                state.praktikLogs = [];
+                state.asesmenLinkItems = [];
+                state.studentProfile = { nama: '', kelas: '', sekolah: '', role: '' };
+            }
+            try { sessionStorage.removeItem('epjok_session_token'); } catch (e) {}
+            applyUserIdentity({ nama: 'Memuat Profil...', kelas: 'Menunggu sesi server', sekolah: '', initials: '--' });
+            document.getElementById('pengaturan-menu-wrapper')?.classList.add('hidden');
+            document.getElementById('pengaturan-submenu')?.classList.add('hidden');
+        }
+
+        function callBackendLogout(token) {
+            if (!token) return;
+            callGasApi('logout', { token: token }).catch(function () {});
+        }
+
+        function handleLogout() {
+            const tokenToRevoke = window.sessionToken;
+            if (typeof closeModal === 'function') closeModal();
+            if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+
+            callBackendLogout(tokenToRevoke);
+            clearSessionState();
+
+            const passInput = document.getElementById('password');
+            if (passInput) passInput.value = '';
+            document.getElementById('app-shell')?.classList.add('hidden');
+            document.getElementById('login-gate')?.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showAlert('Sesi telah diakhiri. Silakan login kembali.', 'info');
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            const muridBtn = document.getElementById('role-murid-btn');
+            const guruBtn = document.getElementById('role-guru-btn');
+            const labelUser = document.getElementById('label-username');
+            const inputUser = document.getElementById('username');
+            const activeClasses = ['bg-electric', 'text-white', 'shadow-electric-glow'];
+            const inactiveClasses = ['text-navy', 'hover:bg-white'];
+
+            if (role === 'MURID') {
+                muridBtn?.classList.add(...activeClasses);
+                muridBtn?.classList.remove(...inactiveClasses);
+                guruBtn?.classList.remove(...activeClasses);
+                guruBtn?.classList.add(...inactiveClasses);
+                if (labelUser) labelUser.textContent = 'NISN / Username Murid';
+                if (inputUser) inputUser.placeholder = 'Masukkan NISN atau username';
+            } else {
+                guruBtn?.classList.add(...activeClasses);
+                guruBtn?.classList.remove(...inactiveClasses);
+                muridBtn?.classList.remove(...activeClasses);
+                muridBtn?.classList.add(...inactiveClasses);
+                if (labelUser) labelUser.textContent = 'NIP / Username Guru';
+                if (inputUser) inputUser.placeholder = 'Masukkan NIP atau username guru';
+            }
+            hideAlert();
+        }
+
+        function togglePasswordVisibility() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('password-eye-icon');
+            if (!passInput || !eyeIcon) return;
+            const isPassword = passInput.type === 'password';
+            passInput.type = isPassword ? 'text' : 'password';
+            eyeIcon.classList.toggle('fa-eye', !isPassword);
+            eyeIcon.classList.toggle('fa-eye-slash', isPassword);
+        }
+
+        function showAlert(message, type = 'error') {
+            const box = document.getElementById('login-alert');
+            const icon = document.getElementById('login-alert-icon');
+            const text = document.getElementById('login-alert-text');
+            if (!box || !icon || !text) return;
+            box.classList.remove('hidden', 'bg-action-light', 'border-action/30', 'text-action', 'bg-neon-light', 'border-neon/40', 'text-neon-dark', 'bg-electric-light', 'border-electric/30', 'text-electric');
+
+            if (type === 'success') {
+                box.classList.add('bg-neon-light', 'border-neon/40', 'text-neon-dark');
+                icon.className = 'fa-solid fa-circle-check mt-0.5 text-sm shrink-0';
+            } else if (type === 'info') {
+                box.classList.add('bg-electric-light', 'border-electric/30', 'text-electric');
+                icon.className = 'fa-solid fa-circle-info mt-0.5 text-sm shrink-0';
+            } else {
+                box.classList.add('bg-action-light', 'border-action/30', 'text-action');
+                icon.className = 'fa-solid fa-circle-exclamation mt-0.5 text-sm shrink-0';
+            }
+            text.textContent = message;
+        }
+
+        function hideAlert() {
+            document.getElementById('login-alert')?.classList.add('hidden');
+        }
+
+        function showForgotHelp() {
+            showAlert('Reset kata sandi dilakukan oleh Administrator atau Guru PJOK melalui spreadsheet Users.', 'info');
+        }
+
+        function setLoading(isLoading) {
+            const btn = document.getElementById('submit-btn');
+            if (!btn) return;
+            btn.disabled = isLoading;
+            btn.innerHTML = isLoading
+                ? '<i class="fa-solid fa-spinner fa-spin"></i><span>Memverifikasi...</span>'
+                : '<i class="fa-solid fa-right-to-bracket"></i><span>Masuk ke ePJOK SMK</span>';
+        }
+
+        async function handleLoginSubmit(event) {
+            event.preventDefault();
+            hideAlert();
+
+            const username = (document.getElementById('username')?.value || '').trim();
+            const password = (document.getElementById('password')?.value || '').trim();
+            const remember = Boolean(document.getElementById('remember-me')?.checked);
+
+            if (!username || !password) {
+                showAlert('Username dan kata sandi wajib diisi.');
+                return;
+            }
+
+            try {
+                if (remember) localStorage.setItem('epjok_saved_user', username);
+                else localStorage.removeItem('epjok_saved_user');
+            } catch (e) {}
+
+            setLoading(true);
+            const res = await callGasApi('login', {
+                username: username,
+                password: password,
+                role: selectedRole
+            });
+            setLoading(false);
+
+            if (res && res.success && res.user) {
+                const activeRole = res.user.role || selectedRole;
+                showAlert('Login berhasil! Menyinkronkan data dari Google Spreadsheet...', 'success');
+                setTimeout(function () {
+                    unlockAppShell(activeRole, res.user, res.token || null);
+                }, 200);
+            } else {
+                showAlert((res && res.message) ? res.message : 'Username, kata sandi, atau peran tidak valid.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async function () {
+            try {
+                const savedUser = localStorage.getItem('epjok_saved_user');
+                if (savedUser) {
+                    const el = document.getElementById('username');
+                    const chk = document.getElementById('remember-me');
+                    if (el) el.value = savedUser;
+                    if (chk) chk.checked = true;
+                }
+                const savedTheme = localStorage.getItem('epjok_theme');
+                if (savedTheme === 'dark') {
+                    applyTheme('dark');
+                }
+            } catch (e) {}
+
+            // Pulihkan sesi aktif otomatis jika token masih valid di Google Spreadsheet
+            try {
+                const existingToken = sessionStorage.getItem('epjok_session_token');
+                if (existingToken && (getActiveGasUrl() || (typeof google !== 'undefined' && google.script && google.script.run))) {
+                    window.sessionToken = existingToken;
+                    const res = await callGasApi('bootstrap', {});
+                    if (res && res.success && res.user) {
+                        unlockAppShell(res.user.role, res.user, existingToken);
+                    } else {
+                        sessionStorage.removeItem('epjok_session_token');
+                        window.sessionToken = null;
+                    }
+                }
+            } catch (e) {}
+        });
+    </script>
+</body>
+</html>
